@@ -1,0 +1,2553 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>GradLink — مشاريع تخرج حقيقية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f3ea; --card:#fff; --ink:#1c2420; --grey:#66736a; --faint:#a8b0a4;
+  --line:#e7e0d0; --seg:#efe9da; --green:#14532d; --green2:#1b6b3c;
+  --mint:#d9f0e3; --peach:#ffe3c2; --sky:#dbeafe; --lilac:#e9e4fb; --yellow:#fef3c7;
+  --amber:#b45309; --amber-bg:#fdf3e3; --red:#b91c1c; --red-bg:#fdecec;
+  --teal:#14532d; --teal-bg:#d9f0e3; --green-bg:#d9f0e3; --dark:#14532d;
+  --ease-out:cubic-bezier(.16,1,.3,1); --spring:cubic-bezier(.34,1.56,.64,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"IBM Plex Sans Arabic",system-ui,Tahoma,sans-serif;line-height:1.7;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,textarea{font:inherit}
+button{min-height:40px}
+:focus-visible{outline:3px solid #14532d55;outline-offset:2px}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(247,243,234,.96);
+  border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.hwrap{max-width:1180px;margin:auto;padding:14px 22px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:22px;display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
+.logo .mark{width:38px;height:38px;border-radius:13px;background:var(--green);color:#fff;
+  display:grid;place-items:center;font-size:18px;font-weight:800}
+.logo span{color:var(--green)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--grey);text-decoration:none;font-weight:700;font-size:14px;
+  padding:8px 6px;border-radius:999px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+nav a:hover{background:var(--seg);color:var(--ink)}
+.hsearch{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:4px 8px 4px 14px;margin-inline-start:auto;min-width:150px;flex:0 1 205px}
+.hsearch svg{flex:none;color:var(--grey)}
+.hsearch input{border:0!important;background:transparent!important;padding:7px 0!important;min-height:34px!important;font-weight:600}
+.hsearch input:focus{outline:none}
+.hsearch kbd{background:var(--seg);border-radius:7px;padding:2px 8px;font-size:11px;font-weight:800;color:var(--grey);white-space:nowrap;font-family:inherit}
+.userchip{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:5px 12px 5px 6px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.userchip .ava{width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;
+  display:grid;place-items:center;font-weight:800;font-size:13px}
+
+/* ---------- layout ---------- */
+main{max-width:1180px;margin:auto;padding:24px 22px 72px}
+section{margin-top:30px}
+h1{font-size:44px;line-height:1.3;margin:12px 0;font-weight:800}
+h1 .dim{color:#9fc7ae}
+h2{font-size:26px;margin:0 0 6px;font-weight:800}
+h3{font-size:18px;margin:0 0 4px;font-weight:800}
+.sub{color:var(--grey);max-width:680px;margin:0}
+.meta{color:var(--grey);font-size:14px;margin:4px 0}
+.small{font-size:13px;color:var(--grey)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#ffffff26;color:#e7f5ec;
+  border-radius:999px;padding:4px 14px;font-size:13px;font-weight:800}
+.dot{color:#7ee2a8}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.rise{animation:rise .7s var(--ease-out) both}
+
+/* ---------- buttons ---------- */
+.btn{background:var(--green);color:#fff;border:0;padding:12px 24px;border-radius:999px;
+  font-weight:800;cursor:pointer;transition:transform .35s var(--spring),background .2s}
+.btn:hover{transform:translateY(-2px);background:var(--green2)} .btn:active{transform:scale(.97)}
+.btn:disabled{background:#d8d2c2;cursor:not-allowed;transform:none}
+.btn-light{background:#fff;color:var(--green)}
+.btn-light:hover{background:#eef7f1}
+.btn2{background:#fff;color:var(--ink);border:1px solid var(--line);padding:11px 20px;
+  border-radius:999px;font-weight:700;cursor:pointer;transition:transform .35s var(--spring),border-color .2s}
+.btn2:hover{transform:translateY(-2px);border-color:#cfc7ae}
+.btn2:active{transform:scale(.97)}
+.btn2:disabled{color:var(--faint);cursor:not-allowed;transform:none;background:#ffffff99}
+.btn-ghost-light{background:transparent;color:#fff;border:1.5px solid #ffffff66}
+.btn-ghost-light:hover{border-color:#fff;background:#ffffff1a}
+.btn-teal{background:var(--green)}
+.btn-danger{background:#fff;color:var(--red);border:1px solid #f0c9c9;padding:11px 20px;
+  border-radius:999px;font-weight:700;cursor:pointer;transition:transform .35s var(--spring)}
+.btn-danger:hover{transform:translateY(-2px)}
+.btn-sm{padding:7px 16px;font-size:14px;min-height:38px}
+.reassure{color:var(--grey);font-size:13px;margin-top:10px}
+.hero .reassure{color:#b7d8c2}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+
+/* ---------- hero + bento ---------- */
+.hero{background:var(--green);color:#fff;border-radius:32px;padding:42px 38px;position:relative;overflow:hidden}
+.hero .sub{color:#cfe8d8;font-size:17px}
+.hero::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;
+  background:#ffffff14;inset-inline-end:-110px;top:-150px;pointer-events:none}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(148px,auto);gap:16px;margin-top:18px}
+.bcard{border-radius:28px;padding:24px;animation:rise .7s var(--ease-out) both;
+  transition:transform .4s var(--spring);display:flex;flex-direction:column;justify-content:center}
+.bcard:hover{transform:translateY(-4px) scale(1.01)}
+.bento .bcard:nth-child(2){animation-delay:.07s}.bento .bcard:nth-child(3){animation-delay:.14s}
+.bento .bcard:nth-child(4){animation-delay:.21s}.bento .bcard:nth-child(5){animation-delay:.28s}
+.bento .bcard:nth-child(6){animation-delay:.35s}.bento .bcard:nth-child(7){animation-delay:.42s}
+.bbig{grid-column:span 2;grid-row:span 2;background:var(--green);color:#fff;justify-content:flex-start}
+/* wide tiles fill the grid so no card sits alone with empty space beside it */
+.bento .bcard:nth-child(2),.bento .bcard:nth-child(5),.bento .bcard:nth-child(6){grid-column:span 2}
+.bbig h3{font-size:30px;line-height:1.4;margin-top:14px}
+.bbig .lbl{color:#b7d8c2}
+.bbig .btn{align-self:flex-start;margin-top:auto}
+.bbig .pill{align-self:flex-start}
+.mint{background:var(--mint)}.peach{background:var(--peach)}.sky{background:var(--sky)}
+.lilac{background:var(--lilac)}.yellow{background:var(--yellow)}.white{background:#fff}
+.num{font-size:54px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.bbig .num{font-size:64px}
+.lbl{color:var(--grey);font-weight:800}
+.bcard small{color:var(--grey);font-weight:600}
+.bbig small{color:#e7f5ec}
+.bicon{width:44px;height:44px;border-radius:15px;background:#ffffffb3;display:grid;place-items:center;
+  color:var(--green);margin-bottom:10px}
+.bbig .bicon{background:#ffffff26;color:#fff}
+
+/* circular progress ring (big green card) */
+.bigprog{display:flex;gap:22px;align-items:center;margin:18px 0 4px}
+.bigprog .segcol{flex:1;min-width:0}
+.bigprog .segbar{margin:0 0 10px}
+.ringwrap{position:relative;width:126px;height:126px;flex:none}
+.ringwrap svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ringwrap .track{fill:none;stroke:#ffffff2e;stroke-width:11}
+.ringwrap .arc{fill:none;stroke:#8fe3b0;stroke-width:11;stroke-linecap:round;
+  animation:ringfill 1.4s var(--spring) both}
+@keyframes ringfill{from{stroke-dashoffset:var(--circ)}to{stroke-dashoffset:var(--off)}}
+.ringcenter{position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center}
+.ringnum{font-size:36px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.ringlbl{font-size:12px;font-weight:800;color:#b7d8c2}
+.ringwrap.onlight .track{stroke:#00000014}
+.ringwrap.onlight .arc{stroke:var(--green)}
+.ringwrap.onlight .ringlbl{color:var(--grey)}
+.ringwrap.sm{width:104px;height:104px}
+.ringwrap.sm .ringnum{font-size:29px}
+
+/* segmented progress */
+.segbar{display:flex;gap:5px;margin:14px 0 8px}
+.segbar i{flex:1;height:10px;border-radius:99px;background:#00000014;transform-origin:center;
+  animation:segpop .5s var(--spring) both}
+.segbar i.on{background:var(--green)}
+.segbar.light i{background:#ffffff33}.segbar.light i.on{background:#fff}
+.segbar.amber i.on{background:var(--amber)}
+@keyframes segpop{from{transform:scaleY(.2);opacity:.3}to{transform:none;opacity:1}}
+
+/* stats strip as bento */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
+.stats>div{border-radius:28px;padding:24px;animation:rise .7s var(--ease-out) both;transition:transform .4s var(--spring)}
+.stats>div:hover{transform:translateY(-4px) scale(1.01)}
+.stats>div:nth-child(1){background:var(--mint);animation-delay:.05s}
+.stats>div:nth-child(2){background:var(--peach);animation-delay:.12s}
+.stats>div:nth-child(3){background:var(--sky);animation-delay:.19s}
+.stats>div:nth-child(4){background:var(--lilac);animation-delay:.26s}
+.stats b{font-size:52px;display:block;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.stats>div>span:last-child{color:var(--grey);font-weight:800;font-size:14px}
+
+/* ---------- workflow ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
+.step{border-radius:28px;padding:24px;transition:transform .4s var(--spring);
+  animation:rise .7s var(--ease-out) both}
+.step:hover{transform:translateY(-4px) scale(1.01)}
+.step:nth-child(1){background:var(--mint)}.step:nth-child(2){background:var(--peach);animation-delay:.08s}
+.step:nth-child(3){background:var(--sky);animation-delay:.16s}.step:nth-child(4){background:var(--lilac);animation-delay:.24s}
+.step .num{width:40px;height:40px;border-radius:14px;background:#ffffffb3;color:var(--green);
+  font-weight:800;font-size:18px;display:grid;place-items:center;margin-bottom:12px}
+.step p{margin:0;color:#4c5a50;font-size:14px;font-weight:600}
+
+/* ---------- segmented / role switch ---------- */
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px;gap:3px;flex-wrap:wrap;max-width:100%}
+.seg button{border:0;background:transparent;padding:9px 22px;border-radius:999px;font-weight:800;
+  cursor:pointer;color:var(--grey);transition:all .3s var(--ease-out);min-height:42px}
+.seg button.on{background:var(--green);color:#fff}
+.rolehead{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.panel{margin-top:6px}
+.panel[hidden]{display:none}
+
+/* ---------- cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin-top:18px}
+.card{border-radius:28px;padding:26px;position:relative;
+  transition:transform .4s var(--spring);animation:rise .65s var(--ease-out) both}
+.card:hover{transform:translateY(-4px) scale(1.01)}
+.card.clickable{cursor:pointer}
+.btn-share{display:inline-flex;align-items:center;gap:7px}
+.btn-share svg{flex:none}
+.grid>*:nth-child(2) .card,.grid>.card:nth-child(2){animation-delay:.07s}
+.grid>*:nth-child(3) .card,.grid>.card:nth-child(3){animation-delay:.14s}
+.grid>*:nth-child(4) .card,.grid>.card:nth-child(4){animation-delay:.21s}
+.grid>*:nth-child(5) .card,.grid>.card:nth-child(5){animation-delay:.28s}
+.grid>*:nth-child(6) .card,.grid>.card:nth-child(6){animation-delay:.35s}
+.card h3{margin-top:30px;font-size:19px}
+.card .meta{color:#54655a;font-weight:600}
+.badge{position:absolute;top:18px;inset-inline-start:18px;background:#ffffffcc;
+  padding:3px 14px;border-radius:999px;font-size:12px;font-weight:800;color:var(--ink)}
+.badge.open{color:var(--green)}
+.badge.progress{background:var(--green);color:#fff}
+.badge.expired,.badge.rejected{color:var(--red)}
+.badge.pending{color:var(--amber)}
+.badge.done{color:var(--grey)}
+.chip{color:var(--amber);font-weight:800;font-size:13px}
+.chip.red{color:var(--red)} .chip.green{color:var(--green)} .chip.teal{color:var(--green)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 2px}
+.tag{background:#ffffffb3;border-radius:999px;padding:2px 12px;font-size:12px;font-weight:800;color:#3d4a41}
+.bar{height:10px;background:#00000014;border-radius:99px;overflow:hidden;margin:14px 0 6px}
+.bar i{display:block;height:100%;width:0;background:var(--green);border-radius:99px;transition:width 1s var(--ease-out)}
+.bar.amber i{background:var(--amber)}
+
+/* ---------- dark urgent panel ---------- */
+.dark{background:var(--green);color:#fff;border-radius:28px;padding:30px;margin-top:22px}
+.dark p{color:#cfe8d8;margin:4px 0}
+.dark .btn{background:#fff;color:var(--green)}
+.dark .reassure{color:#b7d8c2}
+
+/* ---------- lists / rows ---------- */
+.list{background:#fff;border-radius:28px;margin-top:18px;overflow:hidden}
+.list>h3{padding:22px 26px 6px}
+.row{display:flex;align-items:center;gap:14px;padding:17px 26px;border-top:1px solid #f0ead9;flex-wrap:wrap}
+.row:first-of-type{border-top:0}
+.row .grow{flex:1;min-width:200px}
+.row .title{font-weight:800}
+.pill{border-radius:999px;padding:3px 14px;font-size:12px;font-weight:800;background:#ffffffcc;color:var(--ink);white-space:nowrap}
+.pill.open,.pill.accepted,.pill.verified,.pill.active{background:var(--mint);color:var(--green)}
+.pill.progress,.pill.academic{background:var(--sky);color:#1e40af}
+.pill.expired,.pill.rejected,.pill.suspended{background:var(--red-bg);color:var(--red)}
+.pill.pending{background:var(--yellow);color:var(--amber)}
+.pill.done,.pill.draft{background:var(--seg);color:var(--grey)}
+.note{background:var(--yellow);border-radius:18px;padding:12px 16px;font-size:14px;margin-top:10px;font-weight:600}
+.empty{padding:28px 22px;color:var(--grey);text-align:center;font-weight:600}
+
+/* ---------- forms / filters ---------- */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.filters .search{flex:1;min-width:220px;border-radius:999px!important;padding-inline:20px!important}
+input[type=text],input[type=date],input[type=number],input[type=password],select,textarea{
+  width:100%;min-width:0;padding:12px 16px;border:1px solid var(--line);border-radius:16px;
+  background:#fff;color:var(--ink);min-height:46px;font-weight:600}
+textarea{resize:vertical;min-height:84px}
+.filters select{width:auto;min-width:150px;border-radius:999px;font-weight:800}
+label.f{display:block;font-weight:800;font-size:14px;margin-bottom:14px}
+label.f>span{display:block;margin-bottom:6px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.formcard{background:#fff;border-radius:28px;padding:28px;margin-top:18px;position:relative;
+  animation:rise .65s var(--ease-out) both}
+.err{color:var(--red);font-size:14px;font-weight:800;min-height:22px;margin:6px 0 0}
+
+/* ---------- milestones ---------- */
+.ms{display:flex;gap:12px;padding:14px 26px;border-top:1px solid #f0ead9;align-items:flex-start;flex-wrap:wrap}
+.ms .ic{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;flex:none;margin-top:2px}
+.ms.done .ic{background:var(--green);color:#fff}
+.ms.late .ic{background:var(--red-bg);color:var(--red)}
+.ms.todo .ic{background:var(--seg);color:var(--grey)}
+.ms .grow{flex:1;min-width:180px}
+.ms.done .t{color:var(--grey)}
+
+/* ---------- suitability ---------- */
+.score{display:flex;align-items:center;gap:18px;margin:14px 0}
+.score .big{font-size:48px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.score .segbar{flex:1;margin:0}
+
+/* ---------- toast + modal ---------- */
+#toast{position:fixed;z-index:130;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  inset-inline:0;margin:auto;width:fit-content;max-width:92vw;background:var(--green);color:#fff;
+  padding:14px 26px;border-radius:999px;font-weight:800;opacity:0;pointer-events:none;
+  transform:translateY(14px);transition:all .45s var(--spring);text-align:center}
+#toast.show{opacity:1;transform:none}
+.overlay{position:fixed;inset:0;background:rgba(20,40,28,.5);z-index:90;display:none;
+  align-items:flex-end;justify-content:center;padding:0}
+.overlay.show{display:flex}
+.sheet{background:var(--bg);border-radius:32px 32px 0 0;max-width:640px;width:100%;max-height:88vh;
+  overflow:auto;padding:30px;animation:rise .5s var(--ease-out) both}
+@media(min-width:700px){.overlay{align-items:center;padding:24px}.sheet{border-radius:32px}}
+.sheet .close{float:inline-end}
+.sheet .list{background:#fff}
+.sheet.wide{max-width:760px}
+
+/* ---------- brief detail / share / templates ---------- */
+.detail-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.detail-top .close{margin-inline-start:auto;float:none}
+.detail-sec{font-weight:800;font-size:15px;margin:24px 0 8px}
+.detail-prog{display:flex;gap:20px;align-items:center;background:var(--mint);
+  border-radius:24px;padding:20px 22px;margin-top:18px;flex-wrap:wrap}
+.detail-prog .segcol{flex:1;min-width:200px}
+.detail-prog .segbar{margin:0 0 8px}
+.outputs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+.outputs li{display:flex;gap:9px;align-items:flex-start;font-weight:600}
+.outputs svg{color:var(--green);flex:none;margin-top:5px}
+.factgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.fact{border-radius:20px;padding:14px 18px}
+.fact .k{font-size:13px;font-weight:800;color:var(--grey)}
+.fact .v{font-weight:800;font-size:16px}
+.fact .tags{margin:4px 0 0}
+.timeline{list-style:none;margin:14px 0 0;padding:0;display:flex;gap:0}
+.timeline li{flex:1;text-align:center;position:relative;padding-top:30px;
+  font-size:12.5px;font-weight:800;color:var(--faint);line-height:1.5}
+.timeline li::before{content:"";position:absolute;top:11px;inset-inline:0;height:4px;
+  background:#e7e0d0;border-radius:99px}
+.timeline li:first-child::before{inset-inline-start:50%}
+.timeline li:last-child::before{inset-inline-end:50%}
+.timeline li.done::before,.timeline li.current::before{background:var(--green)}
+.timeline .tdot{position:absolute;top:0;inset-inline:0;margin:auto;width:26px;height:26px;
+  border-radius:50%;background:#fff;border:2px solid var(--line);color:var(--faint);
+  display:grid;place-items:center;font-size:12px;font-weight:800;z-index:1}
+.timeline li.done{color:var(--green)}
+.timeline li.done .tdot{background:var(--green);border-color:var(--green);color:#fff}
+.timeline li.current{color:var(--ink)}
+.timeline li.current .tdot{border-color:var(--green);color:var(--green);
+  box-shadow:0 0 0 5px #14532d22}
+.timeline li.rejected{color:var(--red)}
+.timeline li.rejected::before{background:#f0c9c9}
+.timeline li.rejected .tdot{border-color:#f0c9c9;color:var(--red);background:var(--red-bg)}
+.timeline .tsub{display:block;font-size:11.5px;font-weight:700;color:var(--grey)}
+.sharelink{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.sharelink input{flex:1;min-width:200px;border-radius:999px!important;padding-inline:20px!important;
+  direction:ltr;text-align:left;font-size:14px}
+.sharelink .btn.copied{background:var(--green2)}
+.copy-feedback{color:var(--green);font-weight:800;font-size:14px;min-height:24px;margin:8px 0 0}
+.share-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+.share-act{display:flex;flex-direction:column;align-items:center;gap:8px;border-radius:22px;
+  padding:18px 10px;font-weight:800;color:var(--ink);text-decoration:none;
+  transition:transform .35s var(--spring)}
+.share-act:hover{transform:translateY(-3px)}
+.share-act:active{transform:scale(.97)}
+.share-act svg{color:var(--green)}
+.tplgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.tpl{border-radius:26px;padding:22px;display:flex;flex-direction:column;
+  animation:rise .55s var(--ease-out) both}
+.tpl:nth-child(2){animation-delay:.07s}.tpl:nth-child(3){animation-delay:.14s}
+.tpl p{margin:4px 0 0;font-size:14px;color:#4c5a50;font-weight:600;flex:1}
+.tpl .btn{margin-top:16px;align-self:flex-start}
+@media(max-width:640px){
+  .outputs,.factgrid{grid-template-columns:1fr}
+  .tplgrid{grid-template-columns:1fr}
+  .share-actions{grid-template-columns:repeat(3,1fr);gap:8px}
+  .timeline li{font-size:11px}
+  .timeline .tsub{display:none}
+  .detail-prog{justify-content:center;text-align:center}
+}
+
+footer{max-width:1180px;margin:auto;padding:10px 22px 40px;color:var(--grey);font-size:13px;
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:600}
+
+/* ---------- assistant panel ---------- */
+.assistbtn{display:inline-flex;align-items:center;gap:7px;background:var(--green);color:#fff;
+  border:0;border-radius:999px;padding:8px 14px;font-weight:800;font-size:13.5px;cursor:pointer;
+  min-height:40px;transition:transform .35s var(--spring),background .2s}
+.assistbtn:hover{transform:translateY(-2px);background:var(--green2)}
+.assistbtn:active{transform:scale(.96)}
+#assistFab{position:fixed;inset-inline-end:18px;z-index:80;
+  bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#fff;border:0;
+  border-radius:999px;padding:13px 22px;font-weight:800;font-size:15px;cursor:pointer;
+  box-shadow:0 12px 30px rgba(20,83,45,.35);transition:transform .35s var(--spring),background .2s}
+#assistFab:hover{transform:translateY(-3px);background:var(--green2)}
+#assistFab:active{transform:scale(.96)}
+#assistFab .ping{width:9px;height:9px;border-radius:50%;background:#8fe3b0;flex:none;
+  animation:ping 1.8s ease-in-out infinite}
+@keyframes ping{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.55}}
+#assistBackdrop{position:fixed;inset:0;background:rgba(20,40,28,.45);z-index:84;
+  opacity:0;pointer-events:none;transition:opacity .35s var(--ease-out)}
+#assistBackdrop.show{opacity:1;pointer-events:auto}
+#assistant{position:fixed;top:0;right:0;height:100dvh;width:min(352px,92vw);z-index:85;
+  background:var(--bg);border-inline-start:1px solid var(--line);
+  box-shadow:-18px 0 44px rgba(20,40,28,.18);overflow-y:auto;
+  padding:24px 22px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translateX(106%);transition:transform .55s var(--spring)}
+#assistant.open{transform:none}
+.assist-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:6px}
+.assist-ava{width:48px;height:48px;border-radius:17px;background:var(--green);color:#8fe3b0;
+  display:grid;place-items:center;flex:none}
+.assist-head h2{font-size:21px;margin:0}
+.assist-head .sub{font-size:14px}
+.assist-close{margin-inline-start:auto;flex:none;width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:800;color:var(--grey);
+  display:grid;place-items:center;transition:transform .35s var(--spring)}
+.assist-close:hover{transform:rotate(90deg);color:var(--ink)}
+.assist-sec{font-weight:800;font-size:14px;color:var(--grey);margin:22px 0 10px}
+.tip{border-radius:22px;padding:16px 18px;margin-bottom:12px;display:flex;gap:12px;
+  align-items:flex-start;animation:rise .55s var(--ease-out) both}
+.tip:nth-child(2){animation-delay:.06s}.tip:nth-child(3){animation-delay:.12s}
+.tip:nth-child(4){animation-delay:.18s}
+.tip .bicon{width:38px;height:38px;border-radius:13px;margin:0;flex:none}
+.tip b{display:block;line-height:1.5}
+.tip p{margin:2px 0 0;font-size:14px;color:#4c5a50;font-weight:600}
+.qa{display:flex;flex-direction:column;gap:10px}
+.qa button{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);
+  border-radius:18px;padding:13px 16px;font-weight:800;cursor:pointer;text-align:start;
+  transition:transform .35s var(--spring),border-color .2s;min-height:50px}
+.qa button:hover{transform:translateX(-4px);border-color:#cfc7ae}
+.qa button:active{transform:scale(.98)}
+.qa button svg{color:var(--green);flex:none}
+.qa button .arr{margin-inline-start:auto;color:var(--faint)}
+.assist-roles{display:flex;gap:8px;flex-wrap:wrap}
+.assist-roles button{border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:7px 16px;font-weight:800;font-size:13px;cursor:pointer;color:var(--grey);
+  transition:all .3s var(--ease-out)}
+.assist-roles button.on{background:var(--green);color:#fff;border-color:var(--green)}
+@media(max-width:640px){
+  .assistbtn{display:none}
+  .ringwrap{width:104px;height:104px}
+  .ringnum{font-size:30px}
+  .bigprog{gap:16px}
+  #assistant{top:auto;bottom:0;right:0;left:0;width:100%;height:auto;max-height:84dvh;
+    border-inline-start:0;border-radius:32px 32px 0 0;
+    box-shadow:0 -18px 44px rgba(20,40,28,.22);transform:translateY(106%)}
+  #assistant.open{transform:none}
+}
+
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}nav{display:none}}
+@media(max-width:640px){
+  .bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:minmax(128px,auto)}
+  .bbig{grid-column:span 2}
+  .bento .bcard:nth-child(2),.bento .bcard:nth-child(5){grid-column:span 1}
+  .bento .bcard:nth-child(6){grid-column:span 2}
+  .hsearch kbd{display:none}
+  #assistFab{width:54px;height:54px;padding:0;inset-inline-end:14px;
+    justify-content:center;border-radius:50%}
+  #assistFab .fab-label,#assistFab .ping{display:none}
+  #assistFab svg{width:23px;height:23px}
+  footer{padding-bottom:104px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .num{font-size:42px}.bbig .num{font-size:52px}.stats b{font-size:42px}
+  h1{font-size:31px}.hero{padding:28px 24px;border-radius:28px}
+  .steps{grid-template-columns:1fr}
+  .formgrid{grid-template-columns:1fr}
+  .seg{width:100%}.seg button{flex:1;padding:9px 6px;font-size:14px}
+  main{padding:16px 14px 120px}.hwrap{padding:12px 14px}
+  .hsearch{order:3;flex:1 1 170px;margin-inline-start:0;min-width:170px}
+  .chip-label{display:none}
+  .signoutbtn{padding:7px 11px;font-size:12.5px}
+  .bellbtn{width:40px;height:40px}
+  .grid{grid-template-columns:1fr}
+  .filters select{flex:1;min-width:0}
+  .row,.ms{padding-inline:20px}
+}
+
+/* ---------- login / notifications / completion flows ---------- */
+#loginOverlay{position:fixed;inset:0;z-index:120;background:var(--bg);overflow-y:auto;
+  padding:28px 18px calc(36px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#loginOverlay[hidden]{display:none}
+.loginwrap{max-width:980px;margin:auto}
+.loginhero{background:var(--green);color:#fff;border-radius:32px;padding:36px 34px;position:relative;overflow:hidden}
+.loginhero .sub{color:#cfe8d8}
+.loginhero h1{font-size:38px}
+.acctgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.acct{border-radius:28px;padding:24px;text-align:start;border:0;cursor:pointer;width:100%;
+  font:inherit;color:var(--ink);transition:transform .35s var(--spring)}
+.acct:hover{transform:translateY(-4px) scale(1.01)}
+.acct:active{transform:scale(.98)}
+.acct b{font-size:19px;display:block}
+.acct .role{font-weight:800;color:var(--green)}
+.acct small{color:#4c5a50;font-weight:600;display:block;margin-top:4px;overflow-wrap:anywhere}
+.loginform{background:#fff;border-radius:28px;padding:28px;margin-top:18px}
+.bellbtn{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--green);flex:none;
+  transition:transform .35s var(--spring)}
+.bellbtn:hover{transform:translateY(-2px)}
+.bellbtn .count{position:absolute;top:-4px;inset-inline-end:-4px;background:var(--red);color:#fff;
+  min-width:21px;height:21px;border-radius:999px;font-size:12px;font-weight:800;display:grid;place-items:center;padding:0 5px}
+#notifPanel{position:fixed;top:78px;inset-inline-end:16px;z-index:95;width:min(390px,calc(100vw - 28px));
+  max-height:72dvh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:26px;
+  box-shadow:0 22px 50px rgba(20,40,28,.22);padding:20px;animation:rise .45s var(--ease-out) both}
+#notifPanel[hidden]{display:none}
+.notif{border-radius:18px;padding:13px 15px;margin-top:10px;background:var(--seg);cursor:pointer;border:0;
+  width:100%;text-align:start;font:inherit;color:var(--ink)}
+.notif.unread{background:var(--mint)}
+.notif b{display:block;line-height:1.55}
+.notif span{font-size:13.5px;color:#4c5a50;font-weight:600;display:block}
+.notif small{color:var(--grey);font-weight:700}
+.signoutbtn{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 13px;
+  font-weight:800;cursor:pointer;color:var(--red);min-height:40px;white-space:nowrap;font-size:13.5px}
+.seg button:disabled{opacity:.45;cursor:not-allowed}
+.seg button .lock{font-size:11px}
+.formsec{font-weight:800;margin:22px 0 12px;font-size:16px}
+.ai-box{background:var(--lilac);border-radius:24px;padding:20px;margin:6px 0 18px}
+.ai-box p{margin:4px 0 12px;color:#4c5a50;font-weight:600;font-size:14px}
+.agree-box{background:var(--yellow);border-radius:24px;padding:22px;margin-top:18px}
+.eval-box{background:var(--mint);border-radius:24px;padding:22px;margin-top:18px}
+.freeze-note{background:var(--sky);border-radius:18px;padding:12px 16px;font-size:14px;margin-top:10px;font-weight:700}
+.approach{background:#ffffff99;border-radius:16px;padding:10px 14px;margin-top:8px;font-size:14px;font-weight:600}
+.cert{border:3px dashed var(--green);border-radius:28px;padding:32px;text-align:center;background:#fff}
+.cert h2{font-size:30px;color:var(--green)}
+.cert .seal{width:74px;height:74px;margin:14px auto;border-radius:50%;background:var(--green);color:#8fe3b0;
+  display:grid;place-items:center;font-size:30px;font-weight:800}
+.stars{color:#d97706;font-weight:800;letter-spacing:2px}
+.profilegrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(max-width:640px){
+  .acctgrid,.profilegrid{grid-template-columns:1fr}
+  .loginhero{padding:26px 22px}.loginhero h1{font-size:29px}
+  #notifPanel{top:132px}
+  .cert{padding:22px 16px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <a class="logo" href="#top"><span class="mark">G</span><span dir="ltr">Grad<span>Link</span></span></a>
+    <nav>
+      <a href="#how">كيف بيشتغل؟</a>
+      <a href="#browse">تصفح المشاريع</a>
+      <a href="#dashboard">لوحات الأدوار</a>
+    </nav>
+    <div class="hsearch">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="text" id="globalSearch" placeholder="ابحث عن مشروع…" aria-label="بحث عام عن المشاريع والشركات">
+      <kbd dir="ltr">Ctrl K</kbd>
+    </div>
+    <div class="userchip" id="userChip"></div>
+    <button class="bellbtn" id="bellBtn" data-action="notif-toggle" aria-label="الإشعارات" aria-expanded="false">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>
+      <span class="count" id="bellCount" hidden>0</span>
+    </button>
+    <button class="signoutbtn" data-action="sign-out">تسجيل الخروج</button>
+    <button class="assistbtn" data-action="assistant-toggle" aria-expanded="false" aria-controls="assistant">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9Z"/><path d="M19 15l.9 2.6L22.5 18.5l-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9Z"/></svg>
+      المساعد
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero rise" style="margin-top:0">
+    <div class="eyebrow"><span class="dot">●</span> الفصل الحالي — التسجيل مفتوح</div>
+    <h1>مشاريع تخرج <span class="dim">حقيقية</span> من شركات <span class="dim">حقيقية</span></h1>
+    <p class="sub">شركات صغيرة بتنشر مشاكلها كموجزات، فرق طلابية بتقدّم عليها، والمشرف الأكاديمي بيراجع الملاءمة وبيوافق وبيتابع التنفيذ لحد التسليم.</p>
+    <div class="btnrow">
+      <button class="btn btn-light" data-goto="student">تصفح المشاريع ←</button>
+      <button class="btn2 btn-ghost-light" data-goto="company">انشر موجز شركتك ←</button>
+    </div>
+    <div class="reassure">كل إجراء بينعكس فوراً على باقي اللوحات والعدادات والإشعارات.</div>
+  </section>
+
+  <section class="stats rise" id="stats" aria-label="أرقام المنصة"></section>
+
+  <section id="how">
+    <h2>كيف بيشتغل؟</h2>
+    <p class="sub">أربع خطوات، وكل خطوة إلها صاحب قرار واضح.</p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>الشركة بتنشر موجز</h3><p>المشكلة، المهارات المطلوبة، المدة، وآخر موعد للتقديم.</p></div>
+      <div class="step"><div class="num">2</div><h3>المشرف بيراجع أكاديمياً</h3><p>بيتحقق إن الموجز مناسب كمشروع تخرج قبل ما يبين للطلاب.</p></div>
+      <div class="step"><div class="num">3</div><h3>الفريق بيقدّم والمشرف بيوافق</h3><p>طلب الفريق بيمر على المشرف أولاً، وبعدها الشركة بتختار.</p></div>
+      <div class="step"><div class="num">4</div><h3>تنفيذ ومتابعة بالمراحل</h3><p>مراحل محددة بمواعيد، ونسبة تقدم، وتنبيه عند أي تأخير.</p></div>
+    </div>
+  </section>
+
+  <section id="dashboard">
+    <div class="rolehead">
+      <div>
+        <h2>لوحات الأدوار</h2>
+        <p class="sub">لوحتك مقفلة على دور حسابك — لتجربة دور ثاني سجّل خروج وادخل بحسابه.</p>
+      </div>
+      <div class="seg" id="roleSeg" role="tablist" aria-label="اختيار الدور">
+        <button data-role="student" class="on">طالب</button>
+        <button data-role="company">شركة</button>
+        <button data-role="supervisor">مشرف</button>
+        <button data-role="admin">أدمن</button>
+      </div>
+    </div>
+    <div class="panel" id="panel-student"></div>
+    <div class="panel" id="panel-company" hidden></div>
+    <div class="panel" id="panel-supervisor" hidden></div>
+    <div class="panel" id="panel-admin" hidden></div>
+  </section>
+</main>
+
+<footer>
+  <span>GradLink — ربط الشركات الصغيرة بفرق مشاريع التخرج</span>
+  <span>الجامعات الأردنية — البداية من جامعة الإسراء والشرق الأوسط</span>
+</footer>
+
+<div id="loginOverlay" role="dialog" aria-modal="true" aria-label="تسجيل الدخول إلى GradLink"></div>
+<div id="notifPanel" hidden aria-label="مركز الإشعارات"></div>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+  <div class="sheet" id="sheet"></div>
+</div>
+<div id="assistBackdrop" data-action="assistant-close"></div>
+<aside id="assistant" role="dialog" aria-modal="false" aria-label="مساعد GradLink" aria-hidden="true"></aside>
+<button id="assistFab" data-action="assistant-toggle" aria-expanded="false" aria-controls="assistant" aria-label="فتح مساعد GradLink">
+  <span class="ping" aria-hidden="true"></span>
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9Z"/><path d="M19 15l.9 2.6L22.5 18.5l-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9Z"/></svg>
+  <span class="fab-label">المساعد</span>
+</button>
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+var TODAY = "2026-12-30";
+var ME_TEAM = "madar", ME_COMPANY = "oasis";
+
+var state = {
+  role: "student",
+  auth: null,
+  editingCompanyProfile: false,
+  editingTeamProfile: false,
+  notifications: [
+    {id:"n1",role:"student",title:"مرحلة متأخرة بمشروعك",body:"مرحلة «واجهة تسجيل الحضور برمز QR» فات موعدها — علّمها منجزة بس تخلص.",time:"قبل ساعتين",read:false},
+    {id:"n2",role:"student",title:"طلبك عند المشرف",body:"طلب فريق مدار على «منصة حجز مواعيد مستشفى» بانتظار الموافقة الأكاديمية.",time:"أمس",read:false},
+    {id:"n3",role:"company",title:"طلب بانتظار قرارك",body:"فريق النور وافق عليه المشرف أكاديمياً على موجز «تتبع شحنات العملاء لحظة بلحظة».",time:"قبل ساعة",read:false},
+    {id:"n4",role:"company",title:"مرحلة متأخرة عند فريق مدار",body:"مرحلة «واجهة تسجيل الحضور برمز QR» متأخرة عن موعدها.",time:"قبل ساعتين",read:false},
+    {id:"n5",role:"supervisor",title:"موجز بانتظار مراجعتك",body:"«نظام إدارة مخزون للمستودعات» من تقنية الواحة — تقييم الملاءمة 82/100.",time:"قبل 3 ساعات",read:false},
+    {id:"n6",role:"supervisor",title:"طلبات فرق بانتظارك",body:"عندك طلبات فرق بانتظار الموافقة الأكاديمية قبل ما توصل للشركات.",time:"أمس",read:false},
+    {id:"n7",role:"supervisor",title:"مرحلة متأخرة بالتنفيذ",body:"فريق مدار متأخر بمرحلة واجهة QR عن موعدها.",time:"قبل ساعتين",read:false},
+    {id:"n8",role:"admin",title:"شركة بانتظار التوثيق",body:"صيدليات دار الدواء لسا غير موثقة — راجعها من قائمة التوثيق.",time:"أمس",read:false}
+  ],
+  changeRequests: [
+    {id:"cr1",brief:"b1",title:"إضافة تنبيه عند تأخر الحضور",
+     desc:"بدنا النظام يبعت تنبيه للمدير إذا الموظف ما سجّل حضوره بعد بداية الوردية بربع ساعة، بدل ما يستنى التقرير الشهري.",
+     status:"pending",by:"company"}
+  ],
+  companies: [
+    {id:"oasis", name:"تقنية الواحة للحلول اللوجستية", sector:"لوجستيات وشحن", verified:true},
+    {id:"shifa", name:"مجمع الشفا الطبي", sector:"رعاية صحية", verified:true},
+    {id:"dar",   name:"صيدليات دار الدواء", sector:"صيدليات وتوصيل", verified:false}
+  ],
+  teams: [
+    {id:"madar",   name:"فريق مدار",   uni:"جامعة الإسراء", members:4, skills:["React","Node.js","PostgreSQL"]},
+    {id:"noor",    name:"فريق النور",  uni:"جامعة الإسراء", members:3, skills:["Python","Node.js","Flutter"]},
+    {id:"horizon", name:"فريق الأفق",  uni:"جامعة الشرق الأوسط", members:4, skills:["React","Flutter","Firebase"]},
+    {id:"pioneers",name:"فريق روّاد",  uni:"جامعة الشرق الأوسط", members:5, skills:["Java","Spring","MySQL"]}
+  ],
+  briefs: [
+    {id:"b1", company:"oasis", title:"نظام حضور وانصراف للموظفين",
+     desc:"نظام ويب لتسجيل حضور وانصراف موظفي المستودعات برمز QR، مع تقارير شهرية للمدير وتنبيهات غياب.",
+     skills:["React","Node.js","PostgreSQL"], difficulty:"متوسطة", weeks:10,
+     deadline:"2026-12-20", status:"in_progress", acceptedTeam:"madar",
+     milestones:[
+       {t:"تحليل المتطلبات ومقابلة الشركة", due:"2026-11-18", state:"done"},
+       {t:"تصميم قاعدة البيانات والواجهات الأولية", due:"2026-12-09", state:"done"},
+       {t:"واجهة تسجيل الحضور برمز QR", due:"2026-12-28", state:"late"},
+       {t:"تقارير المدير الشهرية", due:"2027-01-20", state:"todo"},
+       {t:"الاختبار والتسليم النهائي", due:"2027-02-10", state:"todo"}
+     ]},
+    {id:"b2", company:"shifa", title:"منصة حجز مواعيد مستشفى",
+     desc:"حجز مواعيد العيادات الخارجية أونلاين مع تأكيد بالرسائل وإدارة جداول الأطباء وتقليل الازدحام عند الاستقبال.",
+     skills:["Python","Node.js"], difficulty:"متوسطة", weeks:8,
+     deadline:"2027-01-05", status:"open", acceptedTeam:null, milestones:[]},
+    {id:"b3", company:"dar", title:"تطبيق توصيل صيدلية",
+     desc:"طلب الأدوية وتوصيلها داخل الحي مع تتبع حالة الطلب ودفع عند الاستلام.",
+     skills:["React","Flutter"], difficulty:"متوسطة", weeks:8,
+     deadline:"2026-12-27", status:"expired", acceptedTeam:null, milestones:[]},
+    {id:"b4", company:"oasis", title:"نظام إدارة مخزون للمستودعات",
+     desc:"تتبع حركة البضائع بين ثلاثة مستودعات، تنبيهات انخفاض المخزون، ومسح باركود من الموبايل.",
+     skills:["React","Node.js","MySQL"], difficulty:"متقدمة", weeks:12,
+     deadline:"2027-01-15", status:"pending_review", acceptedTeam:null, milestones:[], suitability:82},
+    {id:"b5", company:"oasis", title:"تتبع شحنات العملاء لحظة بلحظة",
+     desc:"صفحة تتبع للعميل بتوضح حالة الشحنة وموعد الوصول المتوقع، ولوحة للشركة لإدارة السائقين والمسارات.",
+     skills:["React","Firebase"], difficulty:"سهلة", weeks:6,
+     deadline:"2027-01-12", status:"open", acceptedTeam:null, milestones:[]},
+    {id:"b6", company:"shifa", title:"نظام أرشفة ملفات المرضى",
+     desc:"أرشفة إلكترونية لملفات المرضى الورقية مع بحث سريع وصلاحيات وصول حسب القسم.",
+     skills:["Java","MySQL"], difficulty:"متوسطة", weeks:10,
+     deadline:"2026-10-30", status:"completed", acceptedTeam:"pioneers", milestones:[]}
+  ],
+  applications: [
+    {id:"a1", brief:"b1", team:"madar",   status:"accepted"},
+    {id:"a2", brief:"b1", team:"noor",    status:"rejected"},
+    {id:"a3", brief:"b1", team:"horizon", status:"rejected"},
+    {id:"a4", brief:"b2", team:"madar",   status:"pending_supervisor"},
+    {id:"a5", brief:"b2", team:"noor",    status:"academic_approved"},
+    {id:"a6", brief:"b2", team:"horizon", status:"pending_supervisor"},
+    {id:"a7", brief:"b3", team:"madar",   status:"not_selected"},
+    {id:"a8", brief:"b3", team:"pioneers",status:"not_selected"},
+    {id:"a9", brief:"b5", team:"noor",    status:"academic_approved"},
+    {id:"a10",brief:"b5", team:"horizon", status:"pending_supervisor"}
+  ],
+  users: [
+    {id:"u1", name:"سارة الخالدي", role:"مسؤولة تقنية الواحة", active:true},
+    {id:"u2", name:"عمر الحوراني", role:"مسؤول مجمع الشفا", active:true},
+    {id:"u3", name:"ليان منصور", role:"مسؤولة صيدليات دار الدواء", active:true},
+    {id:"u4", name:"طارق النجار", role:"قائد فريق مدار", active:true},
+    {id:"u5", name:"ريم العتيبي", role:"قائدة فريق النور", active:true},
+    {id:"u6", name:"كريم الشريف", role:"قائد فريق الأفق", active:true},
+    {id:"u7", name:"د. هند الزعبي", role:"مشرفة أكاديمية", active:true},
+    {id:"u8", name:"إدارة المنصة", role:"أدمن", active:true, self:true}
+  ],
+  filters: {q:"", skill:"", difficulty:"", weeks:""},
+  editingBrief: null,
+  pendingTemplate: null
+};
+
+var ROLE_USER = {
+  student:{name:"طارق النجار", label:"قائد فريق مدار", roleName:"طالب", email:"tariq@gradlink.edu", pass:"demo1234", userId:"u4", cls:"mint",
+    desc:"يتصفح الموجزات، يقدّم طلبات فريقه، ويتابع مراحل مشروعه."},
+  company:{name:"سارة الخالدي", label:"تقنية الواحة", roleName:"شركة", email:"sara@oasis-logistics.jo", pass:"demo1234", userId:"u1", cls:"peach",
+    desc:"تنشر الموجزات، تختار الفرق، تطلب التغييرات، وتقيّم التسليم."},
+  supervisor:{name:"د. هند الزعبي", label:"مشرفة أكاديمية", roleName:"مشرف", email:"hind@isra.edu.jo", pass:"demo1234", userId:"u7", cls:"sky",
+    desc:"تراجع الموجزات أكاديمياً، توافق على طلبات الفرق، وتتابع التنفيذ."},
+  admin:{name:"إدارة المنصة", label:"أدمن", roleName:"أدمن", email:"admin@gradlink.edu", pass:"demo1234", userId:"u8", cls:"lilac",
+    desc:"يوثّق الشركات ويدير حسابات المستخدمين ونظرة المنصة العامة."}
+};
+var BRIEF_STATUS = {
+  draft:["مسودة","draft"], pending_review:["بانتظار مراجعة المشرف","pending"],
+  changes_requested:["المشرف طلب تعديلات","pending"], open:["مفتوح للتقديم","open"],
+  in_progress:["قيد التنفيذ","progress"], completed:["مكتمل","done"],
+  expired:["انتهى الموعد — مغلق","expired"], rejected:["مرفوض أكاديمياً","rejected"],
+  agreement_pending:["بانتظار اتفاقية الملكية والسرية","pending"],
+  awaiting_evaluation:["بانتظار تقييم الشركة","pending"]
+};
+var APP_STATUS = {
+  pending_supervisor:["بانتظار موافقة المشرف","pending"],
+  academic_approved:["مقبول أكاديمياً — بانتظار الشركة","academic"],
+  accepted:["مقبول — المشروع إلكم","accepted"],
+  rejected:["لم يتم الاختيار","rejected"],
+  not_selected:["لم يتم الاختيار — أُغلق الموعد","rejected"]
+};
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function brief(id){return state.briefs.filter(function(b){return b.id===id;})[0];}
+function team(id){return state.teams.filter(function(t){return t.id===id;})[0];}
+function company(id){return state.companies.filter(function(c){return c.id===id;})[0];}
+function appsFor(briefId){return state.applications.filter(function(a){return a.brief===briefId;});}
+function myApp(briefId){return state.applications.filter(function(a){
+  return a.brief===briefId && a.team===ME_TEAM;})[0];}
+function progressOf(b){
+  if(b.status==="completed"||b.status==="awaiting_evaluation") return 100;
+  if(!b.milestones.length) return 0;
+  var done=b.milestones.filter(function(m){return m.state==="done";}).length;
+  return Math.round(done/b.milestones.length*100);
+}
+function daysLeft(b){
+  return Math.round((new Date(b.deadline+"T00:00:00")-new Date(TODAY+"T00:00:00"))/86400000);
+}
+function fmtDate(iso){
+  var months=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var p=iso.split("-"); return (+p[2])+" "+months[+p[1]-1]+" "+p[0];
+}
+function pill(map,key){var v=map[key]||[key,""];return '<span class="pill '+v[1]+'">'+esc(v[0])+'</span>';}
+function badge(b){var v=BRIEF_STATUS[b.status];
+  var cls={open:"open",in_progress:"progress",expired:"expired",rejected:"rejected",
+    pending_review:"pending",changes_requested:"pending",completed:"done",draft:"",
+    agreement_pending:"pending",awaiting_evaluation:"pending"}[b.status]||"";
+  return '<span class="badge '+cls+'">'+esc(v[0])+'</span>';}
+function tags(b){return '<div class="tags">'+b.skills.map(function(s){
+  return '<span class="tag">'+esc(s)+'</span>';}).join("")+'</div>';}
+
+
+var PASTELS=["mint","peach","sky","lilac","yellow","white"];
+function segbar(pct,cls){
+  var on=Math.round(Math.max(0,Math.min(100,pct))/10), out='<div class="segbar '+(cls||"")+'" aria-hidden="true">';
+  for(var i=0;i<10;i++) out+='<i class="'+(i<on?"on":"")+'" style="animation-delay:'+(i*45)+'ms"></i>';
+  return out+'</div>';
+}
+var countedKeys={};
+function countHtml(value,suffix,key,cls){
+  var seen=countedKeys[key];
+  return '<span class="'+(cls||"num")+' countup" data-n="'+value+'" data-suf="'+(suffix||"")+
+    '" data-key="'+key+'">'+(seen?value+(suffix||""):0+(suffix||""))+'</span>';
+}
+function animateCounts(){
+  document.querySelectorAll(".countup").forEach(function(el){
+    var t=+el.dataset.n, suf=el.dataset.suf||"", v=0;
+    if(countedKeys[el.dataset.key]){el.textContent=t+suf;return;}
+    countedKeys[el.dataset.key]=true;
+    if(t===0){el.textContent="0"+suf;return;}
+    var step=Math.max(1,Math.round(t/28));
+    var iv=setInterval(function(){v+=step;if(v>=t){v=t;clearInterval(iv);}
+      el.textContent=v+suf;},42);
+  });
+}
+function bicon(path){
+  return '<span class="bicon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg></span>';
+}
+var ICONS={
+  mail:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 5.9M18.6 15.4c1.6.7 2.6 2.2 3 4.6"/>',
+  alert:'<path d="M12 4 2.8 20h18.4Z"/><path d="M12 10v4M12 17.2v.3"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+  check:'<path d="m4 12.5 5 5L20 6.5"/>',
+  brief:'<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a3 3 0 0 1 3-3v0a3 3 0 0 1 3 3v2"/>',
+  shield:'<path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6Z"/><path d="m9 12 2 2 4-4"/>',
+  share:'<circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/>',
+  copy:'<rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+  chat:'<path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/><path d="M8.5 11h7M8.5 14.5h4"/>',
+  send:'<path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8Z"/>',
+  layers:'<path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/>',
+  phone:'<rect x="7" y="2" width="10" height="20" rx="3"/><path d="M11 18.5h2"/>',
+  doc:'<path d="M6 2h8l4 4v16H6Z"/><path d="M14 2v4h4M9 12h6M9 16h6"/>'
+};
+function iconSvg(name,size){
+  return '<svg width="'+(size||18)+'" height="'+(size||18)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[name]+'</svg>';
+}
+function shareBtn(b,cls){
+  return '<button class="'+(cls||"btn2")+' btn-share" data-action="share" data-brief="'+b.id+'">'+
+    iconSvg("share",17)+'مشاركة</button>';
+}
+function ringHtml(b,cls){
+  var pct=progressOf(b), r=52, circ=2*Math.PI*r, off=circ*(1-pct/100);
+  return '<div class="ringwrap '+(cls||"")+'" role="img" aria-label="نسبة إنجاز المشروع '+pct+' بالمئة">'+
+    '<svg viewBox="0 0 124 124" aria-hidden="true">'+
+    '<circle class="track" cx="62" cy="62" r="'+r+'"/>'+
+    '<circle class="arc" cx="62" cy="62" r="'+r+'" stroke-dasharray="'+circ.toFixed(1)+'"'+
+    ' stroke-dashoffset="'+off.toFixed(1)+'" style="--circ:'+circ.toFixed(1)+';--off:'+off.toFixed(1)+'"/>'+
+    '</svg><div class="ringcenter">'+
+    countHtml(pct,"%","big-"+b.id+"-"+pct,"ringnum")+
+    '<span class="ringlbl">نسبة الإنجاز</span></div></div>';
+}
+function bentoBig(b,btnHtml){
+  if(!b) return '<div class="bcard bbig"><span class="pill">المنصة</span>'+
+    '<h3>مشاريع تخرج حقيقية من شركات حقيقية</h3>'+
+    '<p class="lbl">تابع الموجزات والطلبات والمراحل من لوحتك.</p>'+(btnHtml||"")+'</div>';
+  var late=b.milestones.filter(function(m){return m.state==="late";})[0];
+  var next=b.milestones.filter(function(m){return m.state!=="done";})[0];
+  return '<div class="bcard bbig"><span class="pill">'+esc(BRIEF_STATUS[b.status][0])+'</span>'+
+    '<h3>'+esc(b.title)+'</h3>'+
+    '<p class="lbl">'+esc(company(b.company).name)+
+    (b.acceptedTeam?' · '+esc(team(b.acceptedTeam).name):"")+'</p>'+
+    '<div class="bigprog">'+ringHtml(b)+'<div class="segcol">'+
+    segbar(progressOf(b),"light")+
+    (late?'<small>تنبيه: مرحلة «'+esc(late.t)+'» متأخرة عن موعدها '+fmtDate(late.due)+'</small>'
+      : next?'<small>المرحلة الجاية: '+esc(next.t)+' — '+fmtDate(next.due)+'</small>'
+      : '<small>اكتملت كل المراحل.</small>')+
+    '</div></div>'+
+    (btnHtml||"")+'</div>';
+}
+function bentoCard(cls,icon,value,suffix,key,label,note){
+  return '<div class="bcard '+cls+'">'+bicon(ICONS[icon])+
+    countHtml(value,suffix,key)+'<span class="lbl">'+label+'</span>'+
+    (note?'<small>'+note+'</small>':"")+'</div>';
+}
+
+var toastTimer=null;
+function toast(msg){
+  var el=document.getElementById("toast"); el.textContent=msg; el.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){el.classList.remove("show");},3400);
+}
+
+/* ================= stats + header ================= */
+function counts(){
+  return {
+    briefs: state.briefs.filter(function(b){return b.status!=="draft";}).length,
+    apps: state.applications.length,
+    teams: state.teams.length,
+    running: state.briefs.filter(function(b){return b.status==="in_progress";}).length
+  };
+}
+function renderStats(){
+  var c=counts();
+  var cells=[[c.briefs,"موجز على المنصة","st-briefs"],[c.apps,"طلب فريق","st-apps"],
+    [c.teams,"فرق طلابية","st-teams"],[c.running,"مشروع قيد التنفيذ","st-running"]];
+  document.getElementById("stats").innerHTML=cells.map(function(x){
+    return '<div>'+countHtml(x[0],"",x[2],"")+'<span>'+x[1]+'</span></div>';
+  }).join("");
+  document.querySelectorAll("#stats .countup").forEach(function(el){
+    el.style.cssText="font-size:52px;display:block;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums";});
+}
+function renderUser(){
+  var u=ROLE_USER[state.role];
+  document.getElementById("userChip").innerHTML=
+    '<span class="ava">'+esc(u.name.charAt(0))+'</span>'+esc(u.name)+
+    '<span class="chip-label"> · '+esc(u.label)+'</span>';
+  renderBell();
+}
+function myNotifs(){return state.notifications.filter(function(n){return n.role===state.role;});}
+function renderBell(){
+  var unread=myNotifs().filter(function(n){return !n.read;}).length;
+  var el=document.getElementById("bellCount");
+  if(el){el.hidden=unread===0;el.textContent=unread;}
+}
+function notify(role,title,body){
+  state.notifications.unshift({id:"n"+Date.now()+Math.floor(Math.random()*9999),
+    role:role,title:title,body:body,time:"الآن",read:false});
+  renderBell();
+}
+function renderNotifications(){
+  var list=myNotifs();
+  var unread=list.filter(function(n){return !n.read;}).length;
+  document.getElementById("notifPanel").innerHTML=
+    '<div class="detail-top"><h3 style="margin:0">الإشعارات</h3>'+
+    '<span class="pill '+(unread?"pending":"open")+'">'+(unread?unread+" غير مقروءة":"الكل مقروء")+'</span>'+
+    '<button class="btn2 btn-sm close" data-action="notif-close">إغلاق ✕</button></div>'+
+    (list.length?list.map(function(n){
+      return '<button class="notif '+(n.read?"":"unread")+'" data-action="notif-read" data-notif="'+n.id+'">'+
+        '<b>'+esc(n.title)+'</b><span>'+esc(n.body)+'</span><small>'+esc(n.time)+
+        (n.read?"":" · جديد")+'</small></button>';
+    }).join(""):'<div class="empty">ما عندك إشعارات بعد.</div>')+
+    (unread?'<div class="btnrow"><button class="btn2 btn-sm" data-action="notif-read-all">علّم الكل كمقروء</button></div>':"");
+}
+function setNotifPanel(open){
+  var panel=document.getElementById("notifPanel");
+  panel.hidden=!open;
+  document.getElementById("bellBtn").setAttribute("aria-expanded",open?"true":"false");
+  if(open) renderNotifications();
+}
+
+/* ================= login / permissions ================= */
+function renderLogin(){
+  var cards=Object.keys(ROLE_USER).map(function(r){
+    var u=ROLE_USER[r];
+    return '<button class="acct '+u.cls+'" data-action="quick-login" data-role="'+r+'">'+
+      '<span class="role">حساب '+u.roleName+' تجريبي</span><b>'+esc(u.name)+'</b>'+
+      '<small>'+esc(u.label)+' · '+esc(u.email)+'</small><small>'+esc(u.desc)+'</small>'+
+      '<small style="font-weight:800;color:var(--green);margin-top:8px">ادخل بهاد الحساب ←</small></button>';
+  }).join("");
+  document.getElementById("loginOverlay").innerHTML=
+    '<div class="loginwrap"><div class="loginhero rise">'+
+    '<div class="eyebrow"><span class="dot">●</span> GradLink — تسجيل الدخول</div>'+
+    '<h1>مشاريع تخرج <span class="dim">حقيقية</span> من شركات <span class="dim">حقيقية</span></h1>'+
+    '<p class="sub">ادخل بحساب دورك. كل حساب إله صلاحياته ولوحته وإشعاراته، وتبديل الدور بيحتاج تسجيل خروج ودخول بحساب الدور الثاني.</p></div>'+
+    '<div class="acctgrid">'+cards+'</div>'+
+    '<div class="loginform"><h3>أو ادخل بالإيميل وكلمة السر</h3>'+
+    '<p class="meta">حسابات العرض التجريبية فوق، وكلمة سرها كلها <b dir="ltr">demo1234</b>.</p>'+
+    '<form id="loginForm" novalidate><div class="formgrid">'+
+    '<label class="f"><span>الإيميل</span><input type="text" name="email" dir="ltr" style="text-align:left" placeholder="tariq@gradlink.edu" autocomplete="username"></label>'+
+    '<label class="f"><span>كلمة السر</span><input type="password" name="password" dir="ltr" style="text-align:left" placeholder="demo1234" autocomplete="current-password"></label>'+
+    '</div><p class="err" id="loginErr"></p>'+
+    '<div class="btnrow"><button type="submit" class="btn">تسجيل الدخول ←</button></div></form></div></div>';
+  document.getElementById("loginForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var fd=new FormData(e.target);
+    var email=String(fd.get("email")).trim().toLowerCase();
+    var pass=String(fd.get("password"));
+    var role=Object.keys(ROLE_USER).filter(function(r){
+      return ROLE_USER[r].email===email;})[0];
+    var err=document.getElementById("loginErr");
+    if(!role||ROLE_USER[role].pass!==pass){
+      err.textContent="الإيميل أو كلمة السر غلط — جرّب حساباً تجريبياً من فوق.";return;
+    }
+    signIn(role);
+  });
+}
+function signIn(role){
+  var u=ROLE_USER[role];
+  var account=state.users.filter(function(x){return x.id===u.userId;})[0];
+  if(account&&!account.active){
+    toast("هاد الحساب موقوف من الأدمن — ما بيقدر يدخل.");return;
+  }
+  state.auth=role;
+  document.getElementById("loginOverlay").hidden=true;
+  setRole(role); renderAll();
+  var unread=myNotifs().filter(function(n){return !n.read;}).length;
+  toast("أهلاً "+u.name+" — دخلت كـ"+u.roleName+
+    (unread?"، وعندك "+unread+" إشعارات غير مقروءة.":"."));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function signOut(){
+  state.auth=null;
+  setAssistant(false); setNotifPanel(false); closeModal();
+  renderLogin();
+  document.getElementById("loginOverlay").hidden=false;
+  window.scrollTo({top:0});
+  toast("سجّلت خروجك. ادخل بحساب الدور اللي بدك تجرّبه.");
+}
+function requireRole(role,what){
+  if(state.role===role) return true;
+  toast(what+" متاح لحساب "+ROLE_USER[role].roleName+" — سجّل خروج وادخل بحسابه.");
+  return false;
+}
+
+/* ================= shared pieces ================= */
+function deadlineChip(b){
+  if(b.status==="expired") return '<span class="chip red">أُغلق '+fmtDate(b.deadline)+' — لم يعد يستقبل طلبات</span>';
+  if(b.status==="open"){
+    var d=daysLeft(b);
+    if(d<0) return '<span class="chip red">انتهى الموعد</span>';
+    if(d===0) return '<span class="chip red">آخر يوم للتقديم اليوم</span>';
+    return '<span class="chip">باقي '+d+(d===1?" يوم":" أيام")+' — آخر موعد '+fmtDate(b.deadline)+'</span>';
+  }
+  if(b.status==="in_progress") return '<span class="chip teal">التقدم '+progressOf(b)+'%</span>';
+  if(b.status==="awaiting_evaluation") return '<span class="chip">خلص التنفيذ — بانتظار تقييم الشركة</span>';
+  if(b.status==="agreement_pending") return '<span class="chip">بانتظار قبول الطرفين لاتفاقية الملكية والسرية</span>';
+  if(b.status==="completed") return '<span class="chip green">تم التسليم</span>';
+  return '<span class="chip">آخر موعد مقترح '+fmtDate(b.deadline)+'</span>';
+}
+function briefCard(b,actionHtml,idx){
+  var n=appsFor(b.id).length;
+  var barW=["in_progress","completed","awaiting_evaluation","agreement_pending"].indexOf(b.status)>=0?progressOf(b):
+    (b.status==="open"?Math.min(n*15,90):0);
+  return '<article class="card clickable '+PASTELS[(idx||0)%PASTELS.length]+'" data-brief-card="'+b.id+'" title="افتح تفاصيل الموجز">'+badge(b)+
+    '<h3>'+esc(b.title)+'</h3>'+
+    '<p class="meta">'+esc(company(b.company).name)+' · '+b.weeks+' أسابيع · صعوبة '+esc(b.difficulty)+'</p>'+
+    tags(b)+
+    segbar(barW)+
+    '<span class="meta">'+(["in_progress","completed","awaiting_evaluation","agreement_pending"].indexOf(b.status)>=0
+      ? "نسبة الإنجاز "+progressOf(b)+"%"
+      : n+(n===1?" طلب حتى الآن":" طلبات حتى الآن"))+'</span> · '+deadlineChip(b)+
+    (b.acceptedTeam?'<p class="meta">الفريق المنفذ: <b>'+esc(team(b.acceptedTeam).name)+'</b></p>':"")+
+    '<div class="btnrow">'+actionHtml+shareBtn(b)+'</div></article>';
+}
+function milestonesHtml(b,canToggle){
+  if(!b.milestones.length) return "";
+  var late=b.milestones.filter(function(m){return m.state==="late";})[0];
+  var html='<div class="list"><h3>مراحل التنفيذ — '+esc(b.title)+'</h3>'+
+    '<div style="padding:6px 26px 2px">'+segbar(progressOf(b))+
+    '<span class="meta">التقدم الكلي '+progressOf(b)+'%</span>'+
+    (late?' · <span class="chip red">تنبيه: مرحلة «'+esc(late.t)+'» متأخرة عن موعدها '+fmtDate(late.due)+'</span>':"")+
+    '</div>';
+  html+=b.milestones.map(function(m,i){
+    var ic=m.state==="done"?"✓":(m.state==="late"?"!":"·");
+    var st=m.state==="done"?'<span class="chip green">منجزة</span>':
+      m.state==="late"?'<span class="chip red">متأخرة — كانت مستحقة '+fmtDate(m.due)+'</span>':
+      '<span class="meta">مستحقة '+fmtDate(m.due)+'</span>';
+    return '<div class="ms '+m.state+'"><span class="ic">'+ic+'</span>'+
+      '<span class="grow"><span class="t" style="font-weight:600">'+esc(m.t)+'</span><br>'+st+'</span>'+
+      (canToggle&&m.state!=="done"
+        ? '<button class="btn2 btn-sm" data-action="milestone-done" data-brief="'+b.id+'" data-i="'+i+'">علّمها منجزة ←</button>'
+        : "")+'</div>';
+  }).join("");
+  return html+'</div>';
+}
+function animateBars(){
+  requestAnimationFrame(function(){
+    document.querySelectorAll(".bar i").forEach(function(el){el.style.width=el.dataset.w+"%";});
+    animateCounts();
+  });
+}
+
+/* ================= student ================= */
+function renderStudent(){
+  var f=state.filters;
+  var allSkills=[];
+  state.briefs.forEach(function(b){b.skills.forEach(function(s){
+    if(allSkills.indexOf(s)<0)allSkills.push(s);});});
+  var visible=state.briefs.filter(function(b){
+    return ["open","in_progress","expired","completed","agreement_pending","awaiting_evaluation"].indexOf(b.status)>=0;
+  }).filter(function(b){
+    if(f.q && (b.title+" "+b.desc+" "+company(b.company).name).indexOf(f.q)<0) return false;
+    if(f.skill && b.skills.indexOf(f.skill)<0) return false;
+    if(f.difficulty && b.difficulty!==f.difficulty) return false;
+    if(f.weeks && b.weeks>+f.weeks) return false;
+    return true;
+  });
+  var myApps=state.applications.filter(function(a){return a.team===ME_TEAM;});
+  var myProject=teamActiveProject(ME_TEAM);
+  var myCompleted=state.briefs.filter(function(b){
+    return b.acceptedTeam===ME_TEAM && b.status==="completed";});
+  var t=team(ME_TEAM);
+
+  var openBriefs=state.briefs.filter(function(b){return b.status==="open";});
+  var nearest=openBriefs.slice().sort(function(x,y){return daysLeft(x)-daysLeft(y);})[0];
+  var pendingMine=myApps.filter(function(a){return a.status==="pending_supervisor";}).length;
+  var html='<div class="bento">'+
+    bentoBig(myProject,'<button class="btn btn-light" data-action="scroll-myproject">افتح مشروعي ←</button>')+
+    bentoCard("mint","mail",myApps.length,"","stu-apps","طلباتي",
+      pendingMine?pendingMine+" بانتظار موافقة المشرف":"كل طلباتك محسومة أو عند الشركة")+
+    (nearest?'<div class="bcard peach">'+bicon(ICONS.clock)+
+      '<b style="font-size:19px;line-height:1.5">'+esc(nearest.title)+'</b>'+
+      '<p style="margin:8px 0"><span class="pill">مفتوح للتقديم</span> <span class="pill">'+
+      (daysLeft(nearest)===0?"آخر يوم اليوم":"باقي "+daysLeft(nearest)+" أيام")+'</span></p>'+
+      '<small>'+esc(company(nearest.company).name)+' · '+nearest.skills.join(" · ")+'</small></div>'
+      : bentoCard("peach","clock",0,"","stu-open","مشاريع مفتوحة",""))+
+    bentoCard("sky","target",openBriefs.length,"","stu-open2","مشاريع مفتوحة للتقديم","من شركات موثقة وغير موثقة")+
+    bentoCard("lilac","users",state.teams.length,"","stu-teams","فرق طلابية",
+      state.applications.length+" طلب هاد الفصل")+
+    bentoCard("yellow","alert",pendingMine,"","stu-pending","طلبات بانتظار المشرف",
+      "الموافقة الأكاديمية قبل قرار الشركة")+
+    '</div>'+
+    '<div id="browse" style="margin-top:30px"><h2>تصفح المشاريع</h2>'+
+    '<p class="sub">ابحث بالاسم أو الشركة، أو صفّي حسب المهارة والصعوبة والمدة.</p>'+
+    '<div class="filters">'+
+      '<input type="text" class="search" id="f-q" placeholder="ابحث عن مشروع أو شركة…" value="'+esc(f.q)+'" aria-label="بحث نصي">'+
+      '<select id="f-skill" aria-label="المهارة"><option value="">كل المهارات</option>'+
+        allSkills.map(function(s){return '<option '+(f.skill===s?"selected":"")+'>'+esc(s)+'</option>';}).join("")+'</select>'+
+      '<select id="f-diff" aria-label="الصعوبة"><option value="">كل الصعوبات</option>'+
+        ["سهلة","متوسطة","متقدمة"].map(function(s){
+          return '<option '+(f.difficulty===s?"selected":"")+'>'+s+'</option>';}).join("")+'</select>'+
+      '<select id="f-weeks" aria-label="المدة"><option value="">أي مدة</option>'+
+        [[6,"حتى 6 أسابيع"],[8,"حتى 8 أسابيع"],[10,"حتى 10 أسابيع"],[12,"حتى 12 أسبوع"]].map(function(o){
+          return '<option value="'+o[0]+'" '+(+f.weeks===o[0]?"selected":"")+'>'+o[1]+'</option>';}).join("")+'</select>'+
+    '</div>';
+
+  if(!visible.length){
+    html+='<div class="list"><div class="empty">ما في مشاريع مطابقة لبحثك. جرّب تخفف الفلاتر.</div></div>';
+  }else{
+    html+='<div class="grid">'+visible.map(function(b,idx){
+      var mine=myApp(b.id), act="";
+      if(mine){
+        act='<button class="btn2" disabled>قدّمت طلبك — '+esc(APP_STATUS[mine.status][0])+'</button>';
+      }else if(b.status==="open"){
+        act='<button class="btn" data-action="apply" data-brief="'+b.id+'">قدّم طلبك ←</button>';
+      }else if(b.status==="expired"){
+        act='<button class="btn2" disabled>انتهى الموعد — التقديم مغلق</button>';
+      }else{
+        act='<button class="btn2" disabled>التقديم مغلق</button>';
+      }
+      act+='<button class="btn2" data-action="details" data-brief="'+b.id+'">عرض التفاصيل ←</button>';
+      return briefCard(b,act,idx);
+    }).join("")+'</div>';
+  }
+  html+='</div>';
+
+  html+='<div class="list"><h3>طلباتي ('+myApps.length+')</h3>'+
+    myApps.map(function(a){
+      var b=brief(a.brief);
+      return '<div class="row"><span class="grow"><span class="title">'+esc(b.title)+'</span><br>'+
+        '<span class="meta">'+esc(company(b.company).name)+' · حالة الموجز: '+esc(BRIEF_STATUS[b.status][0])+'</span>'+
+        '<span class="approach"><b>الأسلوب المقترح:</b> '+esc(a.approach||"")+'</span></span>'+
+        pill(APP_STATUS,a.status)+'</div>';
+    }).join("")+'</div>';
+
+  if(myProject){
+    html+='<section id="myProject"><h2>مشروعي الحالي</h2>'+
+      '<p class="sub">'+esc(myProject.title)+' مع '+esc(company(myProject.company).name)+
+      ' — '+esc(BRIEF_STATUS[myProject.status][0])+'.</p>';
+    if(myProject.status==="agreement_pending"){
+      html+='<div class="agree-box"><h3>اتفاقية الملكية والسرية — قبولك مطلوب قبل بدء التنفيذ</h3>'+
+        agreementTermsHtml(myProject)+
+        '<p class="meta">الشركة: '+(myProject.agreement.company?"قبلت ✓":"لسا ما قبلت")+
+        ' · فريقك: '+(myProject.agreement.team?"قبل ✓":"لسا ما قبل")+'</p>'+
+        (myProject.agreement.team
+          ? '<span class="chip green">قبلت الاتفاقية — بانتظار قبول الشركة</span>'
+          : '<div class="btnrow"><button class="btn" data-action="agreement-accept" data-brief="'+myProject.id+'">أوافق على الملكية والسرية ←</button></div>')+
+        '</div>';
+    }
+    if(myProject.status==="awaiting_evaluation"){
+      html+='<div class="eval-box"><h3>خلص التنفيذ — بانتظار تقييم الشركة</h3>'+
+        '<p style="margin:4px 0">المشروع ما بيصير «مكتمل» إلا بعد ما الشركة تقيّم التسليم. بس يوصل التقييم، بتتولّد شهادة الإتمام وخطاب التوصية هون.</p></div>';
+    }
+    if(myProject.status==="in_progress"){
+      html+='<div class="freeze-note">المتطلبات مجمّدة بعد القبول — أي تغيير من الشركة بيمر بطلب تغيير رسمي وموافقة المشرف. اتفاقية الملكية والسرية مقبولة من الطرفين ✓</div>';
+    }
+    html+=milestonesHtml(myProject,myProject.status==="in_progress")+
+      changeRequestsHtml(myProject)+'</section>';
+  }
+  myCompleted.forEach(function(b){
+    html+='<div class="eval-box"><h3>مشروع مكتمل ومقيّم: '+esc(b.title)+'</h3>'+
+      (b.evaluation?'<p style="margin:4px 0">تقييم '+esc(company(b.company).name)+': <span class="stars">'+
+        "★".repeat(Math.round((b.evaluation.quality+b.evaluation.communication+b.evaluation.commitment)/3))+
+        '</span> — «'+esc(b.evaluation.comment)+'»</p>':"")+
+      '<div class="btnrow"><button class="btn" data-action="certificate" data-brief="'+b.id+'">شهادة الإتمام وخطاب التوصية ←</button></div></div>';
+  });
+
+  html+='<div class="list"><h3>ملف الفريق</h3><div class="row"><span class="grow">'+
+    '<span class="title">'+esc(t.name)+'</span><br><span class="meta">'+esc(t.uni)+' · '+t.members+' أعضاء · القائد: '+esc(t.leader||"")+' · '+esc(t.semester||"")+'</span>'+
+    '<span class="approach">'+esc(t.about||"")+'</span></span>'+
+    '<span class="tags" style="margin:0">'+t.skills.map(function(s){
+      return '<span class="tag">'+esc(s)+'</span>';}).join("")+'</span>'+
+    '<button class="btn2 btn-sm" data-action="team-profile-toggle">'+
+    (state.editingTeamProfile?"إغلاق النموذج":"إنشاء / تعديل ملف الفريق ←")+'</button></div></div>';
+  if(state.editingTeamProfile){
+    html+='<div class="formcard" id="teamProfileForm"><h3>ملف الفريق</h3>'+
+      '<p class="meta">هاد الملف بيبين للمشرف والشركات مع طلباتكم، فخلّيه محدّثاً.</p>'+
+      '<form id="teamProfile" novalidate><div class="formgrid">'+
+      '<label class="f"><span>اسم الفريق</span><input type="text" name="name" value="'+esc(t.name)+'"></label>'+
+      '<label class="f"><span>الجامعة</span><input type="text" name="uni" value="'+esc(t.uni)+'"></label>'+
+      '<label class="f"><span>قائد الفريق</span><input type="text" name="leader" value="'+esc(t.leader||"")+'"></label>'+
+      '<label class="f"><span>عدد الأعضاء</span><input type="number" name="members" min="2" max="6" aria-label="عدد أعضاء الفريق" value="'+t.members+'"></label>'+
+      '<label class="f"><span>الفصل الدراسي</span><input type="text" name="semester" value="'+esc(t.semester||"")+'"></label>'+
+      '<label class="f"><span>مهارات الفريق (افصل بفاصلة)</span><input type="text" name="skills" value="'+esc(t.skills.join(", "))+'"></label>'+
+      '</div><label class="f"><span>نبذة عن الفريق</span><textarea name="about">'+esc(t.about||"")+'</textarea></label>'+
+      '<p class="err" id="teamProfileErr"></p>'+
+      '<div class="btnrow"><button type="submit" class="btn">احفظ ملف الفريق ←</button></div></form></div>';
+  }
+
+  document.getElementById("panel-student").innerHTML=html;
+  ["f-q","f-skill","f-diff","f-weeks"].forEach(function(id){
+    var el=document.getElementById(id);
+    el.addEventListener(id==="f-q"?"input":"change",function(){
+      state.filters={q:document.getElementById("f-q").value.trim(),
+        skill:document.getElementById("f-skill").value,
+        difficulty:document.getElementById("f-diff").value,
+        weeks:document.getElementById("f-weeks").value};
+      renderStudent(); animateBars();
+      if(id==="f-q"){var q=document.getElementById("f-q");q.focus();
+        q.setSelectionRange(q.value.length,q.value.length);}
+    });
+  });
+  var tp=document.getElementById("teamProfile");
+  if(tp) tp.addEventListener("submit",function(e){
+    e.preventDefault();
+    var fd=new FormData(tp), tt=team(ME_TEAM);
+    var name=String(fd.get("name")).trim(), about=String(fd.get("about")).trim();
+    var skills=String(fd.get("skills")).split(/[,،]/).map(function(x){return x.trim();}).filter(Boolean);
+    var err=document.getElementById("teamProfileErr");
+    if(name.length<3){err.textContent="اسم الفريق قصير — اكتب اسماً واضحاً.";return;}
+    if(about.length<20){err.textContent="النبذة قصيرة — اكتب سطرين على الأقل عن فريقكم.";return;}
+    if(!skills.length){err.textContent="أضف مهارة واحدة على الأقل.";return;}
+    tt.name=name; tt.uni=String(fd.get("uni")).trim()||tt.uni;
+    tt.leader=String(fd.get("leader")).trim(); tt.members=+fd.get("members")||tt.members;
+    tt.semester=String(fd.get("semester")).trim(); tt.skills=skills; tt.about=about;
+    state.editingTeamProfile=false;
+    notify("supervisor","تحدّث ملف "+tt.name,"حدّث الفريق ملفه ومهاراته على المنصة.");
+    toast("انحفظ ملف الفريق وبيبين هسا للمشرف والشركات.");
+    renderAll();
+  });
+}
+
+/* ================= company ================= */
+function renderCompany(){
+  var mine=state.briefs.filter(function(b){return b.company===ME_COMPANY;});
+  var inbox=state.applications.filter(function(a){
+    return brief(a.brief).company===ME_COMPANY;});
+  var awaiting=inbox.filter(function(a){return a.status==="academic_approved";}).length;
+  var editing=state.editingBrief?brief(state.editingBrief):null;
+  var c=company(ME_COMPANY);
+
+  var runningMine=mine.filter(function(b){return b.status==="in_progress";})[0];
+  var openMine=mine.filter(function(b){return b.status==="open";}).length;
+  var reviewMine=mine.filter(function(b){return b.status==="pending_review";}).length;
+  var html='<div class="bento">'+
+    bentoBig(runningMine||mine[0],'<button class="btn btn-light" data-action="scroll-briefform">انشر موجز جديد ←</button>')+
+    bentoCard("peach","mail",awaiting,"","co-await","طلبات بانتظار قرارك","بعد موافقة المشرف الأكاديمية")+
+    bentoCard("mint","brief",openMine,"","co-open","موجزات مفتوحة","تستقبل طلبات الفرق هسا")+
+    bentoCard("sky","users",inbox.length,"","co-inbox","طلبات على موجزاتك","من كل الفرق الطلابية")+
+    bentoCard("yellow","clock",reviewMine,"","co-review","بانتظار مراجعة المشرف","ما بتبين للطلاب قبل الموافقة")+
+    bentoCard("lilac","shield",c.verified?1:0,"","co-verified",c.verified?"شركة موثقة":"بانتظار التوثيق","توثيق الأدمن بيبني ثقة الفرق")+
+    '</div>'+
+    '<div class="list"><h3>ملف الشركة</h3><div class="row"><span class="grow">'+
+    '<span class="title">'+esc(c.name)+'</span> '+
+    '<span class="pill '+(c.verified?"verified":"pending")+'">'+(c.verified?"موثقة":"غير موثقة — ما بتقدر ترسل موجزات")+'</span><br>'+
+    '<span class="meta">'+esc(c.sector)+' · '+esc(c.city||"")+' · '+esc(c.size||"")+'<br>جهة الاتصال: '+esc(c.contact||"")+' · '+esc(c.email||"")+'</span>'+
+    '<span class="approach">'+esc(c.about||"")+'</span></span>'+
+    '<button class="btn2 btn-sm" data-action="company-profile-toggle">'+
+    (state.editingCompanyProfile?"إغلاق النموذج":"إنشاء / تعديل ملف الشركة ←")+'</button></div></div>'+
+    (state.editingCompanyProfile
+      ? '<div class="formcard" id="companyProfileForm"><h3>ملف الشركة</h3>'+
+        '<p class="meta">هاد الملف بيبين للفرق والمشرف مع موجزاتكم، وبيساعد الأدمن يوثّق الشركة.</p>'+
+        '<form id="companyProfile" novalidate><div class="formgrid">'+
+        '<label class="f"><span>اسم الشركة</span><input type="text" name="name" value="'+esc(c.name)+'"></label>'+
+        '<label class="f"><span>القطاع</span><input type="text" name="sector" value="'+esc(c.sector)+'"></label>'+
+        '<label class="f"><span>المدينة / العنوان</span><input type="text" name="city" value="'+esc(c.city||"")+'"></label>'+
+        '<label class="f"><span>حجم الشركة</span><input type="text" name="size" value="'+esc(c.size||"")+'"></label>'+
+        '<label class="f"><span>جهة الاتصال المسؤولة</span><input type="text" name="contact" value="'+esc(c.contact||"")+'"></label>'+
+        '<label class="f"><span>إيميل التواصل</span><input type="text" name="email" dir="ltr" style="text-align:left" value="'+esc(c.email||"")+'"></label>'+
+        '</div><label class="f"><span>نبذة عن الشركة</span><textarea name="about">'+esc(c.about||"")+'</textarea></label>'+
+        '<p class="err" id="companyProfileErr"></p>'+
+        '<div class="btnrow"><button type="submit" class="btn">احفظ ملف الشركة ←</button></div></form></div>'
+      : "")+
+    '<h2 style="margin-top:30px">موجزات '+esc(c.name)+'</h2>'+
+    '<p class="sub">'+(c.verified?"شركة موثقة على المنصة.":"بانتظار توثيق الأدمن.")+
+    ' عندك '+awaiting+(awaiting===1?" طلب بانتظار قرارك.":" طلبات بانتظار قرارك.")+'</p>'+
+    (editing?"":'<div class="btnrow"><button class="btn2 btn-share" data-action="template-open">'+
+      iconSvg("layers",17)+'ابدأ موجز جديد من قالب جاهز ←</button></div>')+
+    '<div class="grid">'+mine.map(function(b,idx){
+      var act='<button class="btn2" data-action="details" data-brief="'+b.id+'">عرض التفاصيل ←</button>';
+      if(["open","draft","changes_requested","pending_review"].indexOf(b.status)>=0){
+        act='<button class="btn2" data-action="edit-brief" data-brief="'+b.id+'">عدّل الموجز ←</button>'+act;
+      }
+      return '<div>'+briefCard(b,act,idx)+
+        (["in_progress","agreement_pending","awaiting_evaluation"].indexOf(b.status)>=0
+          ? '<div class="freeze-note">المتطلبات مجمّدة بعد قبول الفريق — التعديل بيصير بطلب تغيير رسمي وموافقة المشرف من تحت.</div>' : "")+
+        (b.reviewNote?'<div class="note">ملاحظة المشرف: '+esc(b.reviewNote)+'</div>':"")+'</div>';
+    }).join("")+'</div>';
+
+  html+='<div class="list" id="companyInbox"><h3>طلبات الفرق على موجزاتك ('+inbox.length+')</h3>'+
+    '<p class="meta" style="padding:0 22px">القرار إلك بس بعد موافقة المشرف الأكاديمية. قبول فريق بيغلق الموجز ويرفض باقي الطلبات تلقائياً.</p>'+
+    inbox.map(function(a){
+      var b=brief(a.brief), t=team(a.team), act="";
+      var activeElse=teamActiveProject(a.team);
+      if(activeElse && activeElse.id!==b.id &&
+         ["academic_approved","pending_supervisor"].indexOf(a.status)>=0){
+        act='<span class="small" style="color:var(--red);font-weight:800;max-width:370px">محظور: '+esc(t.name)+
+          ' عنده مشروع نشط («'+esc(activeElse.title)+'») — فريق واحد، مشروع نشط واحد.</span> '+
+          (a.status==="academic_approved" && b.status==="open"
+            ? '<button class="btn-danger btn-sm" data-action="company-reject" data-app="'+a.id+'">ارفض</button>' : "");
+      }else if(a.status==="academic_approved" && b.status==="open"){
+        act='<button class="btn btn-sm" data-action="company-accept" data-app="'+a.id+'">اقبل الفريق ←</button> '+
+            '<button class="btn-danger btn-sm" data-action="company-reject" data-app="'+a.id+'">ارفض</button>';
+      }else if(a.status==="pending_supervisor"){
+        act='<span class="small">مقفل — بانتظار موافقة المشرف أولاً</span>';
+      }
+      return '<div class="row"><span class="grow"><span class="title">'+esc(t.name)+'</span> — '+esc(b.title)+
+        '<br><span class="meta">'+esc(t.uni)+' · '+t.members+' أعضاء · مهارات الطلب: '+esc((a.skills||t.skills).join("، "))+'</span>'+
+        '<span class="approach"><b>الأسلوب المقترح:</b> '+esc(a.approach||"")+'</span></span>'+
+        pill(APP_STATUS,a.status)+act+'</div>';
+    }).join("")+'</div>';
+
+  mine.forEach(function(b){
+    if(b.status==="agreement_pending"){
+      html+='<div class="agree-box"><h3>اتفاقية الملكية والسرية — «'+esc(b.title)+'»</h3>'+
+        '<p class="meta">قبلت '+esc(team(b.acceptedTeam).name)+'، والمشروع ما بيبدأ إلا بعد قبول الطرفين.</p>'+
+        agreementTermsHtml(b)+
+        '<p class="meta">شركتك: '+(b.agreement.company?"قبلت ✓":"لسا ما قبلت")+
+        ' · الفريق: '+(b.agreement.team?"قبل ✓":"لسا ما قبل — انبعتله إشعار")+'</p>'+
+        (b.agreement.company
+          ? '<span class="chip green">قبلت الاتفاقية — بانتظار قبول الفريق</span>'
+          : '<div class="btnrow"><button class="btn" data-action="agreement-accept" data-brief="'+b.id+'">أوافق على الملكية والسرية ←</button></div>')+
+        '</div>';
+    }
+    if(b.status==="awaiting_evaluation"){
+      html+='<div class="eval-box"><h3>تقييم التسليم — «'+esc(b.title)+'»</h3>'+
+        '<p class="meta">'+esc(team(b.acceptedTeam).name)+' خلّص كل المراحل. المشروع ما بيصير «مكتمل» إلا بتقييمك، وبعده بتتولّد شهادة الإتمام وخطاب التوصية للفريق.</p>'+
+        '<form class="eval-form" data-brief="'+b.id+'" novalidate><div class="formgrid">'+
+        [["quality","جودة التسليم"],["communication","التواصل والمتابعة"],["commitment","الالتزام بالمواعيد"]].map(function(f){
+          return '<label class="f"><span>'+f[1]+' (من 5)</span><select name="'+f[0]+'">'+
+            [5,4,3,2,1].map(function(n){return '<option value="'+n+'">'+n+" "+"★".repeat(n)+'</option>';}).join("")+
+            '</select></label>';}).join("")+
+        '</div><label class="f"><span>تعليق الشركة على التسليم</span>'+
+        '<textarea name="comment" placeholder="شو سلّم الفريق، وكيف كان شغلهم؟"></textarea></label>'+
+        '<label class="f" style="font-weight:700"><input type="checkbox" name="recommend" checked aria-label="أوصي بهاد الفريق لشركات ثانية" style="width:auto;min-height:auto"> أوصي بهاد الفريق لشركات ثانية (بيظهر بخطاب التوصية)</label>'+
+        '<p class="err"></p><div class="btnrow"><button type="submit" class="btn">أرسل التقييم وأكمل المشروع ←</button></div></form></div>';
+    }
+    if(b.status==="completed"&&b.evaluation){
+      html+='<div class="eval-box"><h3>مشروع مكتمل ومقيّم: '+esc(b.title)+'</h3>'+
+        '<p style="margin:4px 0">تقييمك: <span class="stars">'+
+        "★".repeat(Math.round((b.evaluation.quality+b.evaluation.communication+b.evaluation.commitment)/3))+
+        '</span> — «'+esc(b.evaluation.comment)+'»</p>'+
+        '<div class="btnrow"><button class="btn2" data-action="certificate" data-brief="'+b.id+'">عرض شهادة الفريق ←</button></div></div>';
+    }
+    if(b.status==="in_progress"){
+      html+=changeRequestsHtml(b)+
+        '<div class="formcard"><h3>طلب تغيير على «'+esc(b.title)+'»</h3>'+
+        '<p class="meta">المتطلبات مجمّدة بعد القبول. أي تغيير بده طلب رسمي وموافقة المشرف قبل ما يلزم الفريق.</p>'+
+        '<form class="change-form" data-brief="'+b.id+'" novalidate>'+
+        '<label class="f"><span>عنوان التغيير</span><input type="text" name="title" placeholder="مثال: إضافة تصدير Excel للتقارير"></label>'+
+        '<label class="f"><span>شو التغيير وليش؟</span><textarea name="desc" placeholder="اشرح التغيير المطلوب وسببه وأثره على المواعيد"></textarea></label>'+
+        '<p class="err"></p><div class="btnrow"><button type="submit" class="btn">أرسل طلب التغيير للمشرف ←</button></div></form></div>';
+    }
+  });
+
+  var v=editing||{title:"",desc:"",skills:[],difficulty:"متوسطة",weeks:8,deadline:"2027-01-20",
+    objectives:"",deliverables:"",commitments:{testData:"",contact:"",response:""},
+    ipOption:"الكود للفريق أكاديمياً + حق استخدام داخلي للشركة"};
+  html+='<div class="formcard" id="briefForm"><h3>'+(editing?"تعديل موجز: "+esc(editing.title):"موجز جديد")+'</h3>'+
+    '<p class="meta">'+(editing&&editing.status==="open"
+      ? "تنبيه: تعديل موجز منشور بيرجّعه لمراجعة المشرف الأكاديمية قبل ما يبين للطلاب من جديد."
+      : "المسودة ما بتبين لحدا. الإرسال للمراجعة بيوصّل الموجز للمشرف، وبعد موافقته بيصير مفتوحاً للطلاب.")+'</p>'+
+    (!c.verified?'<div class="note" style="background:var(--red-bg);color:var(--red)">شركتك غير موثقة حالياً — بتقدر تحفظ مسودة، بس إرسال الموجز لمراجعة المشرف محظور لحد ما الأدمن يوثّق الشركة.</div>':"")+
+    (editing?"":'<div class="btnrow" style="margin:0 0 16px"><button type="button" class="btn2 btn-share" data-action="template-open">'+
+      iconSvg("layers",17)+'عبّي النموذج من قالب ←</button>'+
+      '<span class="small" style="align-self:center">نظام ويب، تطبيق موبايل، أو لوحة بيانات</span></div>')+
+    '<div class="ai-box"><h3>مساعد الصياغة بالعربي <span class="pill pending">محاكاة</span></h3>'+
+    '<p>اكتب كلمات مفتاحية عن مشكلتك، والمساعد بيصيغ لك وصف المشكلة والأهداف والمخرجات بالعربي. راجع النص وعدّله قبل الإرسال.</p>'+
+    '<div class="sharelink" style="margin:0"><input type="text" id="aiKeywords" style="direction:rtl;text-align:right" placeholder="مثال: حضور موظفين، رمز QR، تقارير شهرية" aria-label="كلمات مفتاحية لمساعد الصياغة">'+
+    '<button type="button" class="btn" data-action="ai-draft">صياغة بالمساعد ←</button></div>'+
+    '<p class="copy-feedback" id="aiFeedback" role="status"></p></div>'+
+    '<form id="newBrief" novalidate><div class="formgrid">'+
+    '<label class="f"><span>عنوان المشروع</span><input type="text" name="title" required value="'+esc(v.title)+'" placeholder="مثال: نظام حجز مواعيد عيادة"></label>'+
+    '<label class="f"><span>آخر موعد للتقديم</span><input type="date" name="deadline" required aria-label="آخر موعد للتقديم" value="'+esc(v.deadline)+'"></label>'+
+    '<label class="f"><span>المهارات المطلوبة (افصل بفاصلة)</span><input type="text" name="skills" value="'+esc(v.skills.join(", "))+'" placeholder="React, Node.js"></label>'+
+    '<label class="f"><span>الصعوبة</span><select name="difficulty">'+
+      ["سهلة","متوسطة","متقدمة"].map(function(s){
+        return '<option '+(v.difficulty===s?"selected":"")+'>'+s+'</option>';}).join("")+'</select></label>'+
+    '<label class="f"><span>المدة (أسابيع)</span><input type="number" name="weeks" min="2" max="20" aria-label="المدة بالأسابيع" value="'+v.weeks+'"></label>'+
+    '</div>'+
+    '<label class="f"><span>وصف المشكلة (40 حرفاً على الأقل)</span><textarea name="desc" required placeholder="شو المشكلة اللي بدك الفريق يحلها؟">'+esc(v.desc)+'</textarea></label>'+
+    '<label class="f"><span>أهداف المشروع</span><textarea name="objectives" placeholder="شو النتيجة اللي بدك توصلها؟">'+esc(v.objectives||"")+'</textarea></label>'+
+    '<label class="f"><span>المخرجات المتوقعة (كل مخرج بسطر)</span><textarea name="deliverables" placeholder="نسخة عاملة من الحل&#10;توثيق استخدام وتسليم">'+esc(v.deliverables||"")+'</textarea></label>'+
+    '<p class="formsec">التزامات الشركة</p><div class="formgrid">'+
+    '<label class="f"><span>البيانات التجريبية اللي بتوفرها</span><input type="text" name="testData" value="'+esc((v.commitments||{}).testData||"")+'" placeholder="بيانات تجريبية بدون معلومات حساسة"></label>'+
+    '<label class="f"><span>جهة الاتصال المسؤولة</span><input type="text" name="contact" value="'+esc((v.commitments||{}).contact||"")+'" placeholder="الاسم والمسمى الوظيفي"></label>'+
+    '<label class="f"><span>زمن الرد على الفريق</span><input type="text" name="response" value="'+esc((v.commitments||{}).response||"")+'" placeholder="مثال: الرد خلال يومي عمل"></label>'+
+    '<label class="f"><span>خيار الملكية والسرية</span><select name="ipOption">'+
+      ["الكود للفريق أكاديمياً + حق استخدام داخلي للشركة",
+       "الكود للفريق أكاديمياً + حق استخدام تجاري للشركة",
+       "ملكية مشتركة بين الفريق والشركة",
+       "سرية مشددة — لا عرض لأي بيانات بالمناقشة"].map(function(o){
+        return '<option '+(v.ipOption===o?"selected":"")+'>'+o+'</option>';}).join("")+'</select></label>'+
+    '</div>'+
+    '<p class="err" id="formErr"></p>'+
+    '<div class="btnrow">'+
+      '<button type="submit" class="btn" data-mode="review">'+(editing?"احفظ وأعد الإرسال للمراجعة ←":"أرسل لمراجعة المشرف ←")+'</button>'+
+      (editing
+        ? '<button type="button" class="btn2" data-action="cancel-edit">إلغاء التعديل</button>'
+        : '<button type="submit" class="btn2" data-mode="draft">احفظ كمسودة</button>')+
+    '</div></form></div>';
+
+  document.getElementById("panel-company").innerHTML=html;
+  var form=document.getElementById("newBrief");
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var mode=(e.submitter&&e.submitter.dataset.mode)||"review";
+    var fd=new FormData(form);
+    var title=String(fd.get("title")).trim(), desc=String(fd.get("desc")).trim(),
+        deadline=String(fd.get("deadline")), weeks=+fd.get("weeks"),
+        skills=String(fd.get("skills")).split(/[,،]/).map(function(s){return s.trim();})
+          .filter(Boolean);
+    var objectives=String(fd.get("objectives")||"").trim(),
+        deliverables=String(fd.get("deliverables")||"").trim(),
+        commitments={testData:String(fd.get("testData")||"").trim(),
+          contact:String(fd.get("contact")||"").trim(),
+          response:String(fd.get("response")||"").trim()},
+        ipOption=String(fd.get("ipOption")||"");
+    var err=document.getElementById("formErr");
+    if(title.length<10){err.textContent="العنوان قصير — اكتب عنواناً واضحاً من 10 أحرف على الأقل.";return;}
+    if(desc.length<40){err.textContent="وصف المشكلة قصير — اشرح المشكلة بـ40 حرفاً على الأقل عشان الفرق تفهمها.";return;}
+    if(!deadline){err.textContent="اختر آخر موعد للتقديم.";return;}
+    if(mode==="review"){
+      if(!company(ME_COMPANY).verified){
+        err.textContent="شركتك غير موثقة — إرسال الموجز للمراجعة محظور لحد ما الأدمن يوثّق الشركة. بتقدر تحفظه كمسودة.";
+        return;}
+      if(objectives.length<20){err.textContent="اكتب أهداف المشروع (20 حرفاً على الأقل).";return;}
+      if(deliverables.length<15){err.textContent="اكتب المخرجات المتوقعة، كل مخرج بسطر.";return;}
+      if(!commitments.testData||!commitments.contact||!commitments.response){
+        err.textContent="عبّي التزامات الشركة كلها: البيانات التجريبية، جهة الاتصال، وزمن الرد.";return;}
+      if(deadline<=TODAY){
+        err.textContent="آخر موعد لازم يكون بالمستقبل — اختر تاريخاً بعد اليوم.";return;}
+    }
+    if(!skills.length) skills=["عام"];
+    if(editing){
+      editing.title=title; editing.desc=desc; editing.deadline=deadline;
+      editing.weeks=weeks||8; editing.skills=skills;
+      editing.difficulty=String(fd.get("difficulty"));
+      editing.objectives=objectives; editing.deliverables=deliverables;
+      editing.commitments=commitments; editing.ipOption=ipOption;
+      editing.status="pending_review"; editing.reviewNote=null;
+      if(!editing.suitability) editing.suitability=82;
+      state.editingBrief=null;
+      notify("supervisor","موجز معدّل بانتظار مراجعتك","رجع «"+title+"» لمراجعتك بعد تعديل الشركة.");
+      toast("انحفظ التعديل ورجع الموجز لمراجعة المشرف.");
+    }else{
+      state.briefs.unshift({id:"b"+Date.now(),company:ME_COMPANY,title:title,desc:desc,
+        skills:skills,difficulty:String(fd.get("difficulty")),weeks:weeks||8,
+        deadline:deadline,status:mode==="draft"?"draft":"pending_review",
+        acceptedTeam:null,milestones:[],suitability:82,
+        objectives:objectives,deliverables:deliverables,commitments:commitments,
+        ipOption:ipOption,agreement:{company:false,team:false},
+        meta:state.pendingTemplate?state.pendingTemplate.meta:null});
+      state.pendingTemplate=null;
+      if(mode!=="draft") notify("supervisor","موجز جديد بانتظار مراجعتك",
+        "«"+title+"» من "+company(ME_COMPANY).name+" وصل لمراجعتك الأكاديمية.");
+      toast(mode==="draft"?"انحفظت المسودة — ما بتبين للطلاب بعد."
+        :"انرسل الموجز للمشرف. بيبين للطلاب بعد الموافقة الأكاديمية.");
+    }
+    renderAll();
+  });
+  var cp=document.getElementById("companyProfile");
+  if(cp) cp.addEventListener("submit",function(e){
+    e.preventDefault();
+    var fd=new FormData(cp), cc=company(ME_COMPANY);
+    var name=String(fd.get("name")).trim(), about=String(fd.get("about")).trim();
+    var err=document.getElementById("companyProfileErr");
+    if(name.length<3){err.textContent="اسم الشركة قصير — اكتب الاسم الكامل.";return;}
+    if(about.length<20){err.textContent="النبذة قصيرة — اكتب سطرين على الأقل عن الشركة.";return;}
+    cc.name=name; cc.sector=String(fd.get("sector")).trim()||cc.sector;
+    cc.city=String(fd.get("city")).trim(); cc.size=String(fd.get("size")).trim();
+    cc.contact=String(fd.get("contact")).trim(); cc.email=String(fd.get("email")).trim();
+    cc.about=about;
+    state.editingCompanyProfile=false;
+    notify("admin","تحدّث ملف "+cc.name,"حدّثت الشركة ملفها على المنصة.");
+    toast("انحفظ ملف الشركة وبيبين هسا للفرق والمشرف.");
+    renderAll();
+  });
+  document.querySelectorAll(".eval-form").forEach(function(f){
+    f.addEventListener("submit",function(e){
+      e.preventDefault();
+      var b=brief(f.dataset.brief), fd=new FormData(f);
+      var comment=String(fd.get("comment")).trim();
+      var err=f.querySelector(".err");
+      if(comment.length<10){err.textContent="اكتب تعليقاً على التسليم (10 أحرف على الأقل) — بيظهر بشهادة الفريق.";return;}
+      b.evaluation={quality:+fd.get("quality"),communication:+fd.get("communication"),
+        commitment:+fd.get("commitment"),comment:comment,
+        recommend:!!fd.get("recommend"),by:company(b.company).name,date:TODAY};
+      b.status="completed";
+      notify("student","تقييم شركتك وصل — المشروع اكتمل",
+        "قيّمت "+company(b.company).name+" تسليم «"+b.title+"». شهادة الإتمام وخطاب التوصية جاهزين بلوحتك.");
+      notify("supervisor","اكتمل مشروع بعد تقييم الشركة",
+        "«"+b.title+"» صار مكتملاً بعد تقييم "+company(b.company).name+" لتسليم "+team(b.acceptedTeam).name+".");
+      toast("انرسل التقييم وصار المشروع مكتملاً — الشهادة تولّدت للفريق.");
+      renderAll();
+    });
+  });
+  document.querySelectorAll(".change-form").forEach(function(f){
+    f.addEventListener("submit",function(e){
+      e.preventDefault();
+      var b=brief(f.dataset.brief), fd=new FormData(f);
+      var title=String(fd.get("title")).trim(), desc=String(fd.get("desc")).trim();
+      var err=f.querySelector(".err");
+      if(title.length<8){err.textContent="عنوان التغيير قصير — وضّح شو بدك تغيّر.";return;}
+      if(desc.length<25){err.textContent="اشرح التغيير وسببه بـ25 حرفاً على الأقل.";return;}
+      state.changeRequests.unshift({id:"cr"+Date.now(),brief:b.id,title:title,desc:desc,
+        status:"pending",by:"company"});
+      notify("supervisor","طلب تغيير بانتظار موافقتك",
+        company(b.company).name+" طلبت تغييراً على «"+b.title+"»: "+title);
+      toast("انرسل طلب التغيير للمشرف — ما بيلزم الفريق إلا بعد موافقته.");
+      renderAll();
+    });
+  });
+}
+
+/* ================= supervisor ================= */
+function renderSupervisor(){
+  var pendingBriefs=state.briefs.filter(function(b){return b.status==="pending_review";});
+  var pendingApps=state.applications.filter(function(a){return a.status==="pending_supervisor";});
+  var running=state.briefs.filter(function(b){
+    return ["in_progress","agreement_pending","awaiting_evaluation"].indexOf(b.status)>=0;});
+  var pendingChanges=state.changeRequests.filter(function(cr){return cr.status==="pending";});
+  var lateCount=0;
+  running.forEach(function(b){b.milestones.forEach(function(m){
+    if(m.state==="late")lateCount++;});});
+
+  var suitBrief=pendingBriefs[0];
+  var html='<div class="bento">'+
+    bentoBig(running[0],'<button class="btn btn-light" data-action="scroll-review">راجع الآن ←</button>')+
+    bentoCard("yellow","alert",pendingBriefs.length,"","sup-briefs","موجزات بانتظار مراجعتك","القرار الأكاديمي إلك")+
+    bentoCard("peach","mail",pendingApps.length,"","sup-apps","طلبات فرق بانتظارك","قبل ما توصل للشركة")+
+    bentoCard("sky","target",suitBrief?(suitBrief.suitability||82):0,"","sup-suit","تقييم ملاءمة الموجز /100","محاكاة — القرار النهائي للمشرف")+
+    bentoCard("lilac","users",state.teams.length,"","sup-teams","فرق طلابية",state.applications.length+" طلب هاد الفصل")+
+    bentoCard("mint","clock",lateCount,"","sup-late","مراحل متأخرة","تحتاج متابعة مع الفريق")+
+    '</div>'+
+    '<h2 style="margin-top:30px">لوحة متابعة المشرف</h2>'+
+    '<p class="sub">'+pendingBriefs.length+' موجز بانتظار المراجعة · '+pendingApps.length+
+    ' طلبات فرق بانتظار الموافقة · '+running.length+' مشروع قيد التنفيذ'+
+    (lateCount?' · <span class="chip red">'+lateCount+' مرحلة متأخرة</span>':"")+'</p>';
+
+  if(pendingBriefs.length){
+    var b0=pendingBriefs[0];
+    html+='<div class="dark"><h2 style="font-size:21px">تنبيه: موجز بانتظار مراجعتك</h2>'+
+      '<p>«'+esc(b0.title)+'» من '+esc(company(b0.company).name)+
+      ' — تقييم الملاءمة '+(b0.suitability||82)+'/100 (محاكاة). القرار النهائي إلك.</p>'+
+      '<div class="btnrow"><button class="btn" data-action="scroll-review">راجع الموجز ←</button></div>'+
+      '<div class="reassure">الملاحظة إلزامية عند طلب تعديل أو رفض، عشان الشركة تعرف شو تصلّح.</div></div>';
+  }
+
+  html+='<div id="reviewList">';
+  if(!pendingBriefs.length){
+    html+='<div class="list"><div class="empty">ما في موجزات بانتظار المراجعة حالياً.</div></div>';
+  }
+  pendingBriefs.forEach(function(b){
+    var score=b.suitability||82;
+    html+='<div class="formcard">'+badge(b)+'<h3 style="margin-top:24px">'+esc(b.title)+'</h3>'+
+      '<p class="meta">'+esc(company(b.company).name)+' · '+b.weeks+' أسابيع · صعوبة '+esc(b.difficulty)+
+      ' · آخر موعد '+fmtDate(b.deadline)+'</p><p>'+esc(b.desc)+'</p>'+tags(b)+
+      '<p class="detail-sec">أهداف المشروع</p><p style="margin:0">'+esc(b.objectives||"")+'</p>'+
+      '<p class="detail-sec">المخرجات المتوقعة</p><ul class="outputs">'+
+      String(b.deliverables||"").split("\n").filter(Boolean).map(function(o){
+        return '<li>'+iconSvg("check",17)+'<span>'+esc(o)+'</span></li>';}).join("")+'</ul>'+
+      '<div class="factgrid">'+
+      '<div class="fact mint"><span class="k">بيانات تجريبية من الشركة</span><div class="v" style="font-size:14px">'+esc((b.commitments||{}).testData||"")+'</div></div>'+
+      '<div class="fact peach"><span class="k">جهة الاتصال</span><div class="v" style="font-size:14px">'+esc((b.commitments||{}).contact||"")+'</div></div>'+
+      '<div class="fact sky"><span class="k">زمن الرد</span><div class="v" style="font-size:14px">'+esc((b.commitments||{}).response||"")+'</div></div>'+
+      '<div class="fact lilac"><span class="k">الملكية والسرية</span><div class="v" style="font-size:14px">'+esc(b.ipOption||"")+'</div></div>'+
+      '</div>'+
+      '<div class="score"><span class="big">'+score+'<span class="small">/100</span></span>'+
+      segbar(score)+'</div>'+
+      '<p class="small">تقييم ملاءمة أكاديمية آلي — محاكاة للعرض، والقرار النهائي للمشرف.</p>'+
+      '<label class="f" style="margin-top:12px"><span>ملاحظة للمشرف (إلزامية عند طلب تعديل أو رفض)</span>'+
+      '<textarea id="note-'+b.id+'" placeholder="مثال: حدّدوا نطاق المشروع أكثر وقلّلوا المدة"></textarea></label>'+
+      '<p class="err" id="err-'+b.id+'"></p>'+
+      '<div class="btnrow">'+
+      '<button class="btn btn-teal" data-action="brief-approve" data-brief="'+b.id+'">وافق وانشر للطلاب ←</button>'+
+      '<button class="btn2" data-action="brief-changes" data-brief="'+b.id+'">اطلب تعديلات</button>'+
+      '<button class="btn-danger" data-action="brief-reject" data-brief="'+b.id+'">ارفض الموجز</button>'+
+      '</div></div>';
+  });
+  html+='</div>';
+
+  html+='<div class="list"><h3>طلبات الفرق بانتظار موافقتك ('+pendingApps.length+')</h3>'+
+    (pendingApps.length?pendingApps.map(function(a){
+      var b=brief(a.brief),t=team(a.team);
+      var activeElse=teamActiveProject(a.team);
+      return '<div class="row"><span class="grow"><span class="title">'+esc(t.name)+'</span> — '+esc(b.title)+
+        '<br><span class="meta">'+esc(t.uni)+' · مهارات الطلب: '+esc((a.skills||t.skills).join("، "))+
+        ' · المطلوب: '+b.skills.join("، ")+'</span>'+
+        (activeElse&&activeElse.id!==b.id
+          ? '<span class="approach" style="color:var(--red)"><b>تنبيه:</b> الفريق عنده مشروع نشط («'+esc(activeElse.title)+'») — القبول النهائي محظور لحد ما يخلص.</span>' : "")+
+        '<span class="approach"><b>الأسلوب المقترح:</b> '+esc(a.approach||"")+'</span></span>'+pill(APP_STATUS,a.status)+
+        '<button class="btn btn-sm btn-teal" data-action="app-approve" data-app="'+a.id+'">وافق أكاديمياً ←</button>'+
+        '<button class="btn-danger btn-sm" data-action="app-reject" data-app="'+a.id+'">ارفض</button></div>';
+    }).join(""):'<div class="empty">ما في طلبات بانتظار الموافقة.</div>')+'</div>';
+
+  html+='<div class="list"><h3>طلبات التغيير بانتظار موافقتك ('+pendingChanges.length+')</h3>'+
+    (pendingChanges.length?pendingChanges.map(function(cr){
+      var b=brief(cr.brief);
+      return '<div class="row"><span class="grow"><span class="title">'+esc(cr.title)+'</span> — '+esc(b.title)+
+        '<br><span class="meta">من '+esc(company(b.company).name)+' لفريق '+esc(team(b.acceptedTeam).name)+'</span>'+
+        '<span class="approach">'+esc(cr.desc)+'</span></span>'+
+        '<span class="pill pending">بانتظار موافقتك</span>'+
+        '<button class="btn btn-sm btn-teal" data-action="change-approve" data-cr="'+cr.id+'">وافق على التغيير ←</button>'+
+        '<button class="btn-danger btn-sm" data-action="change-reject" data-cr="'+cr.id+'">ارفض</button></div>';
+    }).join(""):'<div class="empty">ما في طلبات تغيير معلقة — المتطلبات مجمّدة كما اتُّفق عليها.</div>')+'</div>';
+
+  running.forEach(function(b){
+    html+='<section><h2 style="font-size:20px">متابعة التنفيذ</h2>'+
+      '<p class="sub">'+esc(b.title)+' — '+esc(team(b.acceptedTeam).name)+' مع '+esc(company(b.company).name)+
+      ' · '+esc(BRIEF_STATUS[b.status][0])+'</p>'+
+      (b.status==="agreement_pending"
+        ? '<div class="agree-box"><h3>اتفاقية الملكية والسرية</h3>'+agreementTermsHtml(b)+
+          '<p class="meta">الشركة: '+(b.agreement.company?"قبلت ✓":"لسا ما قبلت")+
+          ' · الفريق: '+(b.agreement.team?"قبل ✓":"لسا ما قبل")+' — التنفيذ بيبدأ بعد قبول الطرفين.</p></div>' : "")+
+      (b.status==="awaiting_evaluation"
+        ? '<div class="eval-box"><h3>بانتظار تقييم الشركة</h3><p style="margin:4px 0">الفريق خلّص كل المراحل، والمشروع ما بيصير مكتملاً إلا بعد تقييم الشركة للتسليم.</p></div>' : "")+
+      milestonesHtml(b,false)+changeRequestsHtml(b)+'</section>';
+  });
+
+  document.getElementById("panel-supervisor").innerHTML=html;
+}
+
+/* ================= admin ================= */
+function renderAdmin(){
+  var c=counts();
+  var pendingCo=state.companies.filter(function(x){return !x.verified;}).length;
+  var runningAny=state.briefs.filter(function(b){return b.status==="in_progress";})[0];
+  var html='<div class="bento">'+
+    bentoBig(runningAny,'<button class="btn btn-light" data-action="scroll-adminlists">راجع القوائم ←</button>')+
+    bentoCard("mint","users",state.users.length,"","ad-users","مستخدمون","طلاب وشركات ومشرفون")+
+    bentoCard("peach","shield",pendingCo,"","ad-pendingco","شركات بانتظار التوثيق","راجعها ووثّقها من تحت")+
+    bentoCard("sky","brief",c.briefs,"","ad-briefs","موجزات على المنصة",c.running+" قيد التنفيذ هسا")+
+    bentoCard("lilac","mail",c.apps,"","ad-apps","طلبات فرق","هاد الفصل")+
+    bentoCard("yellow","chart",c.teams,"","ad-teams","فرق طلابية","من جامعتين أردنيتين")+
+    '</div>'+
+    '<h2 style="margin-top:30px" id="adminLists">نظرة الأدمن</h2>'+
+    '<p class="sub">'+state.users.length+' مستخدمين · '+state.companies.length+' شركات ('+
+    pendingCo+' بانتظار التوثيق) · '+c.teams+' فرق · '+c.briefs+' موجزات · '+c.apps+' طلبات</p>';
+
+  html+='<div class="list"><h3>توثيق الشركات</h3>'+
+    state.companies.map(function(co){
+      var n=state.briefs.filter(function(b){return b.company===co.id;}).length;
+      return '<div class="row"><span class="grow"><span class="title">'+esc(co.name)+'</span><br>'+
+        '<span class="meta">'+esc(co.sector)+' · '+n+' موجزات</span></span>'+
+        '<span class="pill '+(co.verified?"verified":"pending")+'">'+(co.verified?"موثقة":"بانتظار التوثيق")+'</span>'+
+        (co.verified
+          ? '<button class="btn2 btn-sm" data-action="company-unverify" data-co="'+co.id+'">اسحب التوثيق</button>'
+          : '<button class="btn btn-sm btn-teal" data-action="company-verify" data-co="'+co.id+'">وثّق الشركة ←</button>')+
+        '</div>';
+    }).join("")+'</div>';
+
+  html+='<div class="list"><h3>المستخدمون ('+state.users.length+')</h3>'+
+    state.users.map(function(u){
+      return '<div class="row"><span class="grow"><span class="title">'+esc(u.name)+'</span><br>'+
+        '<span class="meta">'+esc(u.role)+'</span></span>'+
+        '<span class="pill '+(u.active?"active":"suspended")+'">'+(u.active?"نشط":"موقوف")+'</span>'+
+        (u.self?'<span class="small">حسابك الحالي</span>'
+          : u.active
+            ? '<button class="btn-danger btn-sm" data-action="user-suspend" data-user="'+u.id+'">أوقف الحساب</button>'
+            : '<button class="btn btn-sm btn-teal" data-action="user-activate" data-user="'+u.id+'">فعّل الحساب ←</button>')+
+        '</div>';
+    }).join("")+'</div>';
+
+  html+='<div class="list"><h3>الفرق الطلابية ('+state.teams.length+')</h3>'+
+    state.teams.map(function(t){
+      var n=state.applications.filter(function(a){return a.team===t.id;}).length;
+      var won=state.briefs.filter(function(b){return b.acceptedTeam===t.id;})[0];
+      return '<div class="row"><span class="grow"><span class="title">'+esc(t.name)+'</span><br>'+
+        '<span class="meta">'+esc(t.uni)+' · '+t.members+' أعضاء · '+n+' طلبات'+
+        (won?' · ينفذ: '+esc(won.title):"")+'</span></span>'+
+        '<span class="tags" style="margin:0">'+t.skills.map(function(s){
+          return '<span class="tag">'+esc(s)+'</span>';}).join("")+'</span></div>';
+    }).join("")+'</div>';
+
+  document.getElementById("panel-admin").innerHTML=html;
+}
+
+/* ================= assistant ================= */
+var assistantOpen=false;
+function setAssistant(open){
+  assistantOpen=open;
+  document.getElementById("assistant").classList.toggle("open",open);
+  document.getElementById("assistant").setAttribute("aria-hidden",open?"false":"true");
+  document.getElementById("assistBackdrop").classList.toggle("show",open);
+  document.querySelectorAll('[data-action="assistant-toggle"]').forEach(function(b){
+    b.setAttribute("aria-expanded",open?"true":"false");});
+  document.getElementById("assistFab").style.visibility=open?"hidden":"visible";
+  if(open) renderAssistant();
+}
+function tipCard(cls,icon,title,body){
+  return '<div class="tip '+cls+'">'+bicon(ICONS[icon])+
+    '<div><b>'+title+'</b><p>'+body+'</p></div></div>';
+}
+function qaBtn(qa,icon,label){
+  return '<button data-qa="'+qa+'">'+
+    '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[icon]+'</svg>'+
+    label+'<span class="arr">←</span></button>';
+}
+function renderAssistant(){
+  var role=state.role, u=ROLE_USER[role], tips="", actions="";
+  var running=state.briefs.filter(function(b){return b.status==="in_progress";});
+  var lateMs=[];
+  running.forEach(function(b){b.milestones.forEach(function(m){
+    if(m.state==="late") lateMs.push({b:b,m:m});});});
+
+  if(role==="student"){
+    var mine=teamActiveProject(ME_TEAM);
+    var openB=state.briefs.filter(function(b){return b.status==="open";})
+      .sort(function(x,y){return daysLeft(x)-daysLeft(y);});
+    var pend=state.applications.filter(function(a){
+      return a.team===ME_TEAM&&a.status==="pending_supervisor";}).length;
+    if(mine&&mine.status==="in_progress"&&lateMs.length) tips+=tipCard("peach","alert",
+      "مرحلة متأخرة بمشروعك",
+      "«"+esc(lateMs[0].m.t)+"» كانت مستحقة "+fmtDate(lateMs[0].m.due)+
+      " — علّمها منجزة من مشروعي الحالي بس تخلص.");
+    if(mine&&mine.status==="agreement_pending"&&!mine.agreement.team) tips+=tipCard("yellow","shield",
+      "اتفاقية الملكية والسرية بانتظار قبولك",
+      "«"+esc(mine.title)+"» ما بيبدأ تنفيذه إلا بعد قبولك وقبول الشركة — اقبلها من مشروعي الحالي.");
+    if(mine&&mine.status==="awaiting_evaluation") tips+=tipCard("yellow","clock",
+      "بانتظار تقييم الشركة",
+      "خلصت كل مراحل «"+esc(mine.title)+"» والمشروع بيصير مكتملاً بس تقيّم الشركة التسليم.");
+    if(mine) tips+=tipCard("mint","target",
+      "تقدم مشروعك "+progressOf(mine)+"%",
+      "«"+esc(mine.title)+"» مع "+esc(company(mine.company).name)+
+      " — الحلقة بالبطاقة الخضرا بتوضح وين وصلت.");
+    if(openB.length) tips+=tipCard("sky","clock",
+      "أقرب موعد تقديم: "+(daysLeft(openB[0])===0?"اليوم":"باقي "+daysLeft(openB[0])+" أيام"),
+      "«"+esc(openB[0].title)+"» من "+esc(company(openB[0].company).name)+
+      " بيغلق "+fmtDate(openB[0].deadline)+".");
+    if(pend) tips+=tipCard("lilac","mail",
+      pend+(pend===1?" طلب بانتظار المشرف":" طلبات بانتظار المشرف"),
+      "الموافقة الأكاديمية بتيجي قبل قرار الشركة، فتابع حالة طلباتك من اللوحة.");
+    actions=qaBtn("browse","brief","تصفح المشاريع المفتوحة")+
+      qaBtn("myproject","target","مشروعي الحالي ومراحله")+
+      qaBtn("search","chart","بحث سريع عن مشروع أو شركة");
+  }
+  if(role==="company"){
+    var awaiting=state.applications.filter(function(a){
+      return brief(a.brief).company===ME_COMPANY&&a.status==="academic_approved";});
+    var inReview=state.briefs.filter(function(b){
+      return b.company===ME_COMPANY&&b.status==="pending_review";});
+    var openMine=state.briefs.filter(function(b){
+      return b.company===ME_COMPANY&&b.status==="open";});
+    if(awaiting.length) tips+=tipCard("peach","mail",
+      awaiting.length+(awaiting.length===1?" طلب بانتظار قرارك":" طلبات بانتظار قرارك"),
+      awaiting.map(function(a){return esc(team(a.team).name)+" على «"+esc(brief(a.brief).title)+"»";}).join(" · ")+
+      " — وافق عليهم المشرف أكاديمياً، والقرار صار إلك.");
+    if(inReview.length) tips+=tipCard("yellow","clock",
+      inReview.length+(inReview.length===1?" موجز عند المشرف":" موجزات عند المشرف"),
+      inReview.map(function(b){return "«"+esc(b.title)+"»";}).join(" · ")+
+      " ما بيبين للطلاب قبل الموافقة الأكاديمية.");
+    if(openMine.length) tips+=tipCard("mint","brief",
+      openMine.length+(openMine.length===1?" موجز مفتوح للتقديم":" موجزات مفتوحة للتقديم"),
+      "تابع طلبات الفرق أول بأول، وقبول فريق بيغلق الموجز تلقائياً.");
+    var evalMine=state.briefs.filter(function(b){
+      return b.company===ME_COMPANY&&b.status==="awaiting_evaluation";});
+    if(evalMine.length) tips+=tipCard("yellow","target",
+      "تسليم بانتظار تقييمك",
+      "«"+esc(evalMine[0].title)+"» خلصت مراحله — قيّمه عشان يصير مكتملاً وتتولّد شهادة الفريق.");
+    var agreeMine=state.briefs.filter(function(b){
+      return b.company===ME_COMPANY&&b.status==="agreement_pending"&&!b.agreement.company;});
+    if(agreeMine.length) tips+=tipCard("lilac","shield",
+      "اتفاقية الملكية والسرية بانتظار قبولك",
+      "«"+esc(agreeMine[0].title)+"» ما بيبدأ إلا بعد قبولك وقبول الفريق.");
+    if(!tips) tips+=tipCard("sky","check","كل شي محسوم",
+      "ما عندك طلبات معلقة — انشر موجز جديد وخلّي الفرق تيجي لعندك.");
+    actions=qaBtn("newbrief","brief","انشر موجز جديد")+
+      qaBtn("inbox","mail","طلبات الفرق على موجزاتي")+
+      qaBtn("search","chart","بحث سريع");
+  }
+  if(role==="supervisor"){
+    var pBriefs=state.briefs.filter(function(b){return b.status==="pending_review";});
+    var pApps=state.applications.filter(function(a){return a.status==="pending_supervisor";});
+    if(pBriefs.length) tips+=tipCard("yellow","alert",
+      pBriefs.length+(pBriefs.length===1?" موجز بانتظار مراجعتك":" موجزات بانتظار مراجعتك"),
+      pBriefs.map(function(b){return "«"+esc(b.title)+"» من "+esc(company(b.company).name)+
+        " (ملاءمة "+(b.suitability||82)+"/100)";}).join(" · ")+
+      " — ما بيبين للطلاب قبل قرارك.");
+    if(pApps.length) tips+=tipCard("peach","mail",
+      pApps.length+(pApps.length===1?" طلب فريق بانتظارك":" طلبات فرق بانتظارك"),
+      "الموافقة الأكاديمية منك بتمرّر الطلب لقرار الشركة.");
+    if(lateMs.length) tips+=tipCard("sky","clock",
+      lateMs.length+(lateMs.length===1?" مرحلة متأخرة بالتنفيذ":" مراحل متأخرة بالتنفيذ"),
+      "«"+esc(lateMs[0].m.t)+"» عند "+esc(team(lateMs[0].b.acceptedTeam).name)+
+      " — تستحق متابعة مع الفريق.");
+    var pChanges=state.changeRequests.filter(function(cr){return cr.status==="pending";});
+    if(pChanges.length) tips+=tipCard("lilac","doc",
+      pChanges.length+(pChanges.length===1?" طلب تغيير بانتظار موافقتك":" طلبات تغيير بانتظار موافقتك"),
+      pChanges.map(function(cr){return "«"+esc(cr.title)+"»";}).join(" · ")+
+      " — المتطلبات مجمّدة لحد ما تقرر.");
+    if(!tips) tips+=tipCard("mint","check","ما في شي معلق",
+      "كل الموجزات والطلبات محسومة، والتنفيذ ماشي بدون تأخير.");
+    actions=qaBtn("review","shield","راجع الموجزات والطلبات")+
+      qaBtn("search","chart","بحث سريع");
+  }
+  if(role==="admin"){
+    var unverified=state.companies.filter(function(c){return !c.verified;});
+    var c=counts();
+    if(unverified.length) tips+=tipCard("peach","shield",
+      unverified.length+(unverified.length===1?" شركة بانتظار التوثيق":" شركات بانتظار التوثيق"),
+      unverified.map(function(x){return esc(x.name);}).join(" · ")+
+      " — التوثيق بيبني ثقة الفرق بالموجزات.");
+    tips+=tipCard("mint","chart","نبض المنصة",
+      c.briefs+" موجزات · "+c.apps+" طلبات فرق · "+c.running+
+      (c.running===1?" مشروع قيد التنفيذ.":" مشاريع قيد التنفيذ."));
+    if(lateMs.length) tips+=tipCard("yellow","alert",
+      lateMs.length+(lateMs.length===1?" مرحلة متأخرة":" مراحل متأخرة"),
+      "عند "+esc(team(lateMs[0].b.acceptedTeam).name)+" — المشرف بيتابعها من لوحته.");
+    actions=qaBtn("adminlists","users","توثيق الشركات والمستخدمون")+
+      qaBtn("search","chart","بحث سريع");
+  }
+
+  var roleNames={student:"طالب",company:"شركة",supervisor:"مشرف",admin:"أدمن"};
+  var unread=myNotifs().filter(function(n){return !n.read;}).length;
+  document.getElementById("assistant").innerHTML=
+    '<div class="assist-head"><span class="assist-ava">'+
+    '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9Z"/><path d="M19 15l.9 2.6L22.5 18.5l-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9Z"/></svg></span>'+
+    '<div><h2>مساعد GradLink</h2><p class="sub">أهلاً '+esc(u.name)+' — '+esc(u.label)+'</p></div>'+
+    '<button class="assist-close" data-action="assistant-close" aria-label="إغلاق المساعد">✕</button></div>'+
+    '<p class="assist-sec">شو بيستاهل انتباهك هسا</p><div>'+tips+'</div>'+
+    '<p class="assist-sec">إجراءات سريعة</p><div class="qa">'+actions+'</div>'+
+    '<p class="assist-sec">حسابك</p>'+
+    '<div class="tip mint">'+bicon(ICONS.shield)+'<div><b>داخل كـ'+roleNames[role]+' — '+esc(u.name)+'</b>'+
+    '<p>صلاحياتك مقفلة على هاد الدور. '+(unread?"عندك "+unread+" إشعارات غير مقروءة من الجرس فوق.":"إشعاراتك كلها مقروءة.")+
+    ' لتجربة دور ثاني سجّل خروج وادخل بحسابه.</p></div></div>'+
+    '<div class="qa"><button data-action="sign-out">'+
+    '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS.users+'</svg>'+
+    'تسجيل الخروج وتبديل الحساب<span class="arr">←</span></button></div>';
+}
+
+/* ================= actions ================= */
+function appById(id){return state.applications.filter(function(a){return a.id===id;})[0];}
+
+/* extra brief detail fields (outputs / team size / data / IP) */
+var BRIEF_META={
+  b1:{teamSize:"3–4 أعضاء",
+    outputs:["تسجيل حضور وانصراف برمز QR من الموبايل","لوحة مدير لمتابعة الحضور اليومي","تقارير شهرية قابلة للتصدير","تنبيهات غياب وتأخير"],
+    data:"قائمة موظفين تجريبية وهيكل المستودعات والورديات، بدون أرقام وطنية أو رواتب.",
+    ip:"الكود ملك للفريق أكاديمياً، وللشركة حق الاستخدام الداخلي. بيانات الموظفين سرية وما بتطلع برا المشروع."},
+  b2:{teamSize:"3–4 أعضاء",
+    outputs:["حجز مواعيد العيادات الخارجية أونلاين","إدارة جداول الأطباء والعيادات","تأكيد وتذكير بالرسائل","لوحة استقبال لتقليل الازدحام"],
+    data:"جداول عيادات وأطباء تجريبية، بدون أي بيانات مرضى حقيقية.",
+    ip:"الكود ملك للفريق أكاديمياً، وللمجمع حق الاستخدام الداخلي. أي بيانات طبية خارج نطاق المشروع تماماً."},
+  b3:{teamSize:"3–5 أعضاء",
+    outputs:["طلب أدوية من كتالوج الصيدلية","تتبع حالة الطلب لحد التوصيل","دفع عند الاستلام","لوحة صيدلية لإدارة الطلبات"],
+    data:"كتالوج أدوية وأسعار تجريبي ومناطق توصيل داخل الحي.",
+    ip:"الكود ملك للفريق أكاديمياً، وللصيدلية حق الاستخدام التجاري داخل فروعها. بيانات العملاء وعناوينهم سرية."},
+  b4:{teamSize:"4–5 أعضاء",
+    outputs:["تتبع حركة البضائع بين ثلاثة مستودعات","مسح باركود من الموبايل","تنبيهات انخفاض المخزون","تقارير حركة وجرد"],
+    data:"أصناف وكميات تجريبية بتشبه حركة المستودعات الحقيقية بدون أرقام فعلية.",
+    ip:"الكود ملك للفريق أكاديمياً، وللشركة حق الاستخدام الداخلي. أرقام المخزون سر تجاري وما بتننشر."},
+  b5:{teamSize:"2–3 أعضاء",
+    outputs:["صفحة تتبع شحنة للعميل","موعد وصول متوقع ومحدّث","لوحة شركة لإدارة السائقين والمسارات","إشعارات عند تغيّر حالة الشحنة"],
+    data:"شحنات ومسارات تجريبية داخل عمّان والمحافظات.",
+    ip:"الكود ملك للفريق أكاديمياً، وللشركة حق الاستخدام الداخلي. بيانات العملاء والسائقين سرية."},
+  b6:{teamSize:"4 أعضاء",
+    outputs:["أرشفة إلكترونية لملفات المرضى","بحث سريع بالاسم أو رقم الملف","صلاحيات وصول حسب القسم","سجل تدقيق لكل عملية وصول"],
+    data:"ملفات تجريبية مجهولة الهوية بالكامل، بدون أسماء أو أرقام حقيقية.",
+    ip:"سرية طبية صارمة: الكود ملك للفريق أكاديمياً، والمجمع بيحتفظ بحق الاستخدام الداخلي، وما بينعرض أي ملف حقيقي بالمناقشة."}
+};
+function metaOf(b){
+  if(b.meta) return b.meta;
+  if(BRIEF_META[b.id]) return BRIEF_META[b.id];
+  return {teamSize:"3–4 أعضاء",
+    outputs:["نسخة عاملة من الحل المتفق عليه","توثيق استخدام وتسليم للشركة","عرض نهائي قدام المشرف والشركة"],
+    data:"بيانات تجريبية بتوفرها الشركة عند بدء التنفيذ، بدون بيانات حقيقية حساسة.",
+    ip:"الكود ملك للفريق أكاديمياً، وللشركة حق الاستخدام الداخلي. بيانات الشركة وعملائها سرية."};
+}
+
+var COMPANY_EXTRA={
+  oasis:{city:"عمّان — المنطقة الصناعية",size:"25 موظفاً",contact:"سارة الخالدي — مديرة العمليات",
+    email:"sara@oasis-logistics.jo",
+    about:"شركة لوجستيات وشحن محلية عندها ثلاثة مستودعات وبتخدم متاجر إلكترونية صغيرة داخل الأردن."},
+  shifa:{city:"عمّان — الجبيهة",size:"180 موظفاً",contact:"عمر الحوراني — مسؤول تقنية المعلومات",
+    email:"omar@shifa-medical.jo",
+    about:"مجمع طبي فيه عيادات خارجية ومختبر وأشعة، وبيستقبل مئات المراجعين يومياً."},
+  dar:{city:"إربد",size:"12 موظفاً",contact:"ليان منصور — صاحبة الصيدلية",
+    email:"layan@dar-pharmacy.jo",
+    about:"سلسلة صيدليات حي صغيرة بثلاثة فروع وخدمة توصيل داخل الحي."}
+};
+var TEAM_EXTRA={
+  madar:{leader:"طارق النجار",semester:"الفصل الأخير — مشروع تخرج 2",
+    about:"فريق برمجيات من جامعة الإسراء، اشتغل قبل على أنظمة ويب داخلية وبيفضل المشاريع اللي فيها مستخدم حقيقي."},
+  noor:{leader:"ريم العتيبي",semester:"الفصل الأخير — مشروع تخرج 2",
+    about:"فريق مهتم بتطبيقات الخدمات والبيانات، وعنده خبرة ببناء واجهات عربية سهلة."},
+  horizon:{leader:"كريم الشريف",semester:"الفصل الأخير — مشروع تخرج 1",
+    about:"فريق من جامعة الشرق الأوسط بيحب تطبيقات الموبايل وتجربة المستخدم."},
+  pioneers:{leader:"دانا حداد",semester:"تخرّج الفصل الماضي",
+    about:"فريق أنجز مشروع أرشفة ملفات المرضى وسلّمه لمجمع الشفا."}
+};
+function ensureFields(){
+  state.companies.forEach(function(c){
+    var x=COMPANY_EXTRA[c.id]||{};
+    ["city","size","contact","email","about"].forEach(function(k){
+      if(c[k]==null) c[k]=x[k]||"";});
+  });
+  state.teams.forEach(function(t){
+    var x=TEAM_EXTRA[t.id]||{};
+    ["leader","semester","about"].forEach(function(k){
+      if(t[k]==null) t[k]=x[k]||"";});
+  });
+  state.briefs.forEach(function(b){
+    var m=metaOf(b);
+    if(!b.objectives) b.objectives="تحويل العملية اليدوية الحالية لحل رقمي واضح بيوفّر وقت الموظفين وبيقلّل الأخطاء، بنسخة عاملة قابلة للعرض والمناقشة كمشروع تخرج.";
+    if(!b.deliverables) b.deliverables=m.outputs.join("\n");
+    if(!b.commitments) b.commitments={
+      testData:m.data,
+      contact:company(b.company).contact||"مسؤول الشركة",
+      response:"الرد على أسئلة الفريق خلال يومي عمل، واجتماع متابعة أسبوعي قصير."};
+    if(!b.ipOption) b.ipOption="الكود للفريق أكاديمياً + حق استخدام داخلي للشركة";
+    if(!b.agreement) b.agreement=(b.status==="in_progress"||b.status==="completed"||b.status==="awaiting_evaluation")
+      ? {company:true,team:true} : {company:false,team:false};
+    if(b.id==="b6"&&!b.evaluation) b.evaluation={quality:5,communication:4,commitment:5,
+      comment:"سلّم الفريق نظام أرشفة شغال وسهل، وكانوا ملتزمين بالمواعيد ومتعاونين مع موظفي الأقسام.",
+      recommend:true,by:"مجمع الشفا الطبي",date:"2026-12-15"};
+  });
+  state.applications.forEach(function(a){
+    var t=team(a.team), b=brief(a.brief);
+    if(!a.approach) a.approach="بنبدأ بمقابلة الشركة وفهم العملية الحالية، وبعدها بنبني نموذجاً أولياً سريعاً للشاشات الأساسية ونطوّره على مراحل أسبوعية مع اختبار مستمر، لحد نسخة عاملة كاملة قبل موعد التسليم.";
+    if(!a.skills) a.skills=t.skills.slice();
+  });
+}
+function teamActiveProject(teamId){
+  return state.briefs.filter(function(b){
+    return b.acceptedTeam===teamId &&
+      ["agreement_pending","in_progress","awaiting_evaluation"].indexOf(b.status)>=0;
+  })[0];
+}
+function changeRequestsHtml(b){
+  var list=state.changeRequests.filter(function(cr){return cr.brief===b.id;});
+  if(!list.length) return "";
+  var labels={pending:["بانتظار موافقة المشرف","pending"],approved:["وافق عليها المشرف","accepted"],
+    rejected:["رفضها المشرف","rejected"]};
+  return '<div class="list"><h3>طلبات التغيير على «'+esc(b.title)+'»</h3>'+
+    list.map(function(cr){
+      return '<div class="row"><span class="grow"><span class="title">'+esc(cr.title)+'</span><br>'+
+        '<span class="meta">'+esc(cr.desc)+'</span></span>'+pill(labels,cr.status)+'</div>';
+    }).join("")+'</div>';
+}
+function agreementTermsHtml(b){
+  return '<p style="margin:6px 0"><b>الملكية:</b> '+esc(b.ipOption||"")+'</p>'+
+    '<p style="margin:6px 0"><b>السرية:</b> بيانات الشركة وعملائها سرية، ما بتننشر ولا بتنعرض بالمناقشة إلا بصورة مجهولة، والفريق بيشتغل على بيانات تجريبية.</p>'+
+    '<p style="margin:6px 0"><b>التجميد:</b> متطلبات الموجز بتتجمّد بعد القبول، وأي تغيير بيصير بطلب تغيير رسمي بيوافق عليه المشرف.</p>';
+}
+function timelineHtml(b){
+  var stages=["نشر الموجز","مراجعة المشرف","فتح التقديم","اختيار الفريق","التنفيذ","التسليم"];
+  var states;
+  switch(b.status){
+    case "draft": states=["current","todo","todo","todo","todo","todo"]; break;
+    case "pending_review": case "changes_requested":
+      states=["done","current","todo","todo","todo","todo"]; break;
+    case "rejected": states=["done","rejected","todo","todo","todo","todo"]; break;
+    case "open": states=["done","done","current","todo","todo","todo"]; break;
+    case "expired": states=["done","done","rejected","todo","todo","todo"]; break;
+    case "agreement_pending": states=["done","done","done","current","todo","todo"]; break;
+    case "in_progress": states=["done","done","done","done","current","todo"]; break;
+    case "awaiting_evaluation": states=["done","done","done","done","done","current"]; break;
+    case "completed": states=["done","done","done","done","done","done"]; break;
+    default: states=["done","todo","todo","todo","todo","todo"];
+  }
+  var subs=["",b.status==="changes_requested"?"طلب تعديلات":
+      b.status==="rejected"?"مرفوض أكاديمياً":"",
+    b.status==="expired"?"أُغلق "+fmtDate(b.deadline):"آخر موعد "+fmtDate(b.deadline),
+    b.acceptedTeam?team(b.acceptedTeam).name:"",
+    (b.status==="in_progress"||b.status==="completed"||b.status==="awaiting_evaluation")?progressOf(b)+"%":"",
+    b.status==="completed"?"تم التسليم والتقييم":b.status==="awaiting_evaluation"?"بانتظار تقييم الشركة":""];
+  return '<ol class="timeline" aria-label="مراحل حالة الموجز">'+stages.map(function(s,i){
+    var st=states[i];
+    var dot=st==="done"?"✓":st==="rejected"?"✕":st==="current"?"●":(i+1);
+    return '<li class="'+st+'"><span class="tdot">'+dot+'</span>'+s+
+      (subs[i]?'<span class="tsub">'+esc(subs[i])+'</span>':"")+'</li>';
+  }).join("")+'</ol>';
+}
+function openDetails(b){
+  ensureFields();
+  var n=appsFor(b.id).length, m=metaOf(b), co=company(b.company);
+  var mine=myApp(b.id), running=["in_progress","completed","agreement_pending","awaiting_evaluation"].indexOf(b.status)>=0;
+  var late=b.milestones.filter(function(x){return x.state==="late";})[0];
+  var next=b.milestones.filter(function(x){return x.state!=="done";})[0];
+  var applyHtml="";
+  if(state.role==="student"){
+    if(mine) applyHtml='<button class="btn2" disabled>قدّمت طلبك — '+esc(APP_STATUS[mine.status][0])+'</button>';
+    else if(b.status==="open") applyHtml='<button class="btn" data-action="apply" data-brief="'+b.id+'">قدّم طلب فريقك ←</button>';
+    else if(b.status==="expired") applyHtml='<button class="btn2" disabled>انتهى الموعد — التقديم مغلق</button>';
+    else applyHtml='<button class="btn2" disabled>التقديم مغلق على هاد الموجز</button>';
+  }else{
+    applyHtml='<span class="small">التقديم متاح لحساب الطالب — سجّل خروج وادخل كطالب عشان تجرّبه.</span>';
+  }
+  var sheet=document.getElementById("sheet");
+  sheet.className="sheet wide";
+  sheet.innerHTML=
+    '<div class="detail-top">'+pill(BRIEF_STATUS,b.status)+deadlineChip(b)+
+    '<button class="btn2 btn-sm close" data-action="close-modal">إغلاق ✕</button></div>'+
+    '<h2 style="margin-top:14px">'+esc(b.title)+'</h2>'+
+    '<p class="meta">'+esc(co.name)+' · '+esc(co.sector)+
+    (co.verified?' · <span class="chip green">شركة موثقة</span>':' · <span class="chip">بانتظار التوثيق</span>')+'</p>'+
+    (running?'<div class="detail-prog">'+ringHtml(b,"onlight sm")+
+      '<div class="segcol">'+segbar(progressOf(b))+
+      '<b>'+(b.status==="completed"?"اكتمل المشروع وتم التسليم والتقييم":
+        b.status==="awaiting_evaluation"?"خلص التنفيذ — بانتظار تقييم الشركة":
+        b.status==="agreement_pending"?"بانتظار قبول الطرفين لاتفاقية الملكية والسرية":
+        late?'تنبيه: مرحلة «'+esc(late.t)+'» متأخرة عن موعدها '+fmtDate(late.due):
+        next?'المرحلة الجاية: '+esc(next.t)+' — '+fmtDate(next.due):"")+'</b>'+
+      (b.acceptedTeam?'<p class="meta" style="margin:4px 0 0">الفريق المنفذ: <b>'+esc(team(b.acceptedTeam).name)+
+        '</b> · '+esc(team(b.acceptedTeam).uni)+'</p>':"")+
+      '</div></div>':"")+
+    '<p class="detail-sec">المشكلة</p><p style="margin:0">'+esc(b.desc)+'</p>'+
+    '<p class="detail-sec">أهداف المشروع</p><p style="margin:0">'+esc(b.objectives||"")+'</p>'+
+    '<p class="detail-sec">المخرجات المتوقعة</p><ul class="outputs">'+
+    String(b.deliverables||m.outputs.join("\n")).split("\n").filter(Boolean).map(function(o){
+      return '<li>'+iconSvg("check",17)+'<span>'+esc(o)+'</span></li>';}).join("")+'</ul>'+
+    '<p class="detail-sec">تفاصيل الموجز</p><div class="factgrid">'+
+    '<div class="fact mint"><span class="k">المهارات المطلوبة</span>'+tags(b)+'</div>'+
+    '<div class="fact peach"><span class="k">الصعوبة</span><div class="v">'+esc(b.difficulty)+'</div></div>'+
+    '<div class="fact sky"><span class="k">المدة المتوقعة</span><div class="v">'+b.weeks+' أسابيع</div></div>'+
+    '<div class="fact lilac"><span class="k">حجم الفريق المناسب</span><div class="v">'+esc(m.teamSize)+'</div></div>'+
+    '<div class="fact yellow"><span class="k">آخر موعد للتقديم</span><div class="v">'+fmtDate(b.deadline)+'</div></div>'+
+    '<div class="fact white" style="border:1px solid var(--line)"><span class="k">طلبات الفرق</span><div class="v">'+n+
+      (b.suitability&&b.status==="pending_review"?' · ملاءمة أكاديمية '+b.suitability+'/100':"")+'</div></div>'+
+    '</div>'+
+    '<p class="detail-sec">التزامات الشركة</p><div class="factgrid">'+
+    '<div class="fact mint"><span class="k">البيانات التجريبية</span><div class="v" style="font-size:14px">'+esc((b.commitments||{}).testData||m.data)+'</div></div>'+
+    '<div class="fact peach"><span class="k">جهة الاتصال المسؤولة</span><div class="v" style="font-size:14px">'+esc((b.commitments||{}).contact||"")+'</div></div>'+
+    '<div class="fact sky"><span class="k">زمن الرد على الفريق</span><div class="v" style="font-size:14px">'+esc((b.commitments||{}).response||"")+'</div></div>'+
+    '<div class="fact lilac"><span class="k">ملف الشركة</span><div class="v" style="font-size:14px">'+esc(co.city||"")+' · '+esc(co.size||"")+'</div></div>'+
+    '</div>'+
+    '<p class="detail-sec">الملكية والسرية</p><p style="margin:0"><b>'+esc(b.ipOption||"")+'</b></p>'+
+    '<p style="margin:4px 0 0">'+esc(m.ip)+'</p>'+
+    (b.acceptedTeam?'<p class="meta">حالة الاتفاقية: الشركة '+(b.agreement.company?"قبلت ✓":"لسا ما قبلت")+
+      ' · الفريق '+(b.agreement.team?"قبل ✓":"لسا ما قبل")+'</p>':"")+
+    (b.evaluation?'<p class="detail-sec">تقييم الشركة للتسليم</p>'+
+      '<p style="margin:0"><span class="stars">'+
+      "★".repeat(Math.round((b.evaluation.quality+b.evaluation.communication+b.evaluation.commitment)/3))+
+      '</span> جودة '+b.evaluation.quality+'/5 · تواصل '+b.evaluation.communication+
+      '/5 · التزام '+b.evaluation.commitment+'/5</p>'+
+      '<p style="margin:4px 0">«'+esc(b.evaluation.comment)+'» — '+esc(b.evaluation.by)+'</p>':"")+
+    '<p class="detail-sec">حالة الموجز</p>'+timelineHtml(b)+
+    (b.milestones.length?milestonesHtml(b,false):"")+
+    (b.reviewNote?'<div class="note">ملاحظة المشرف: '+esc(b.reviewNote)+'</div>':"")+
+    '<div class="btnrow" style="margin-top:26px">'+applyHtml+
+    (b.status==="completed"&&b.evaluation
+      ? '<button class="btn2" data-action="certificate" data-brief="'+b.id+'">شهادة الإتمام ←</button>' : "")+
+    shareBtn(b)+
+    '<button class="btn2" data-action="close-modal">إغلاق</button></div>';
+  document.getElementById("overlay").classList.add("show");
+  sheet.scrollTop=0;
+}
+function briefLink(b){return "https://gradlink.example/briefs/"+b.id;}
+function openShare(b){
+  var link=briefLink(b);
+  var text="شوف هاد الموجز على GradLink: «"+b.title+"» من "+company(b.company).name+
+    " — آخر موعد للتقديم "+fmtDate(b.deadline)+".";
+  var sheet=document.getElementById("sheet");
+  sheet.className="sheet";
+  sheet.innerHTML=
+    '<div class="detail-top">'+pill(BRIEF_STATUS,b.status)+
+    '<button class="btn2 btn-sm close" data-action="close-modal">إغلاق ✕</button></div>'+
+    '<h2 style="margin-top:14px">مشاركة الموجز</h2>'+
+    '<p class="meta">«'+esc(b.title)+'» · '+esc(company(b.company).name)+
+    ' · آخر موعد '+fmtDate(b.deadline)+'</p>'+
+    '<div class="sharelink"><input type="text" id="shareLink" readonly value="'+esc(link)+
+    '" aria-label="رابط الموجز">'+
+    '<button class="btn btn-share" data-action="copy-link" data-link="'+esc(link)+'">'+
+    iconSvg("copy",17)+'<span>انسخ الرابط</span></button></div>'+
+    '<p class="copy-feedback" id="copyFeedback" role="status"></p>'+
+    '<div class="share-actions">'+
+    '<a class="share-act mint" target="_blank" rel="noopener" href="https://wa.me/?text='+
+      encodeURIComponent(text+" "+link)+'">'+iconSvg("chat",26)+'واتساب</a>'+
+    '<a class="share-act sky" target="_blank" rel="noopener" href="https://t.me/share/url?url='+
+      encodeURIComponent(link)+'&text='+encodeURIComponent(text)+'">'+iconSvg("send",26)+'تيليغرام</a>'+
+    '<a class="share-act lilac" href="mailto:?subject='+
+      encodeURIComponent("موجز مشروع تخرج: "+b.title)+'&body='+
+      encodeURIComponent(text+"\n"+link)+'">'+iconSvg("mail",26)+'إيميل</a>'+
+    '</div>'+
+    '<div class="btnrow"><button class="btn2" data-action="details" data-brief="'+b.id+'">رجوع لتفاصيل الموجز ←</button></div>';
+  document.getElementById("overlay").classList.add("show");
+  sheet.scrollTop=0;
+}
+var TEMPLATES=[
+  {id:"web",cls:"mint",icon:"doc",name:"نظام ويب داخلي",
+   blurb:"لأتمتة عملية داخلية بالشركة: حضور، مخزون، حجوزات، أو متابعة طلبات.",
+   title:"نظام ويب لإدارة [اكتب العملية]",
+   desc:"المشكلة: [شو العملية اليدوية البطيئة اليوم؟]\nالمستخدمون: [مين بيستخدم النظام كل يوم؟]\nأهم الشاشات: [لوحة متابعة، إدخال، تقارير…]",
+   skills:["React","Node.js","PostgreSQL"],difficulty:"متوسطة",weeks:10,
+   meta:{teamSize:"3–4 أعضاء",
+     outputs:["واجهات ويب للمستخدمين والمدير","صلاحيات دخول حسب الدور","تقارير قابلة للتصدير","توثيق استخدام وتسليم"],
+     data:"بيانات تجريبية بتشبه بيانات العملية الحقيقية، بدون معلومات حساسة.",
+     ip:"الكود ملك للفريق أكاديمياً، وللشركة حق الاستخدام الداخلي. بيانات الشركة سرية."}},
+  {id:"mobile",cls:"sky",icon:"phone",name:"تطبيق موبايل للعملاء",
+   blurb:"لخدمة عملائك من الموبايل: طلب، حجز، تتبع، أو دفع عند الاستلام.",
+   title:"تطبيق موبايل لـ[اكتب الخدمة]",
+   desc:"المشكلة: [شو الصعوبة اللي بيواجهها العميل اليوم؟]\nالمستخدمون: [عملاء الشركة على أندرويد وآيفون]\nأهم الشاشات: [تصفح، طلب، تتبع الحالة، حسابي…]",
+   skills:["Flutter","Firebase"],difficulty:"متوسطة",weeks:8,
+   meta:{teamSize:"3–4 أعضاء",
+     outputs:["تطبيق أندرويد وآيفون من كود واحد","تتبع حالة الطلب أو الحجز","إشعارات عند تغيّر الحالة","لوحة شركة لإدارة الطلبات"],
+     data:"كتالوج أو خدمات تجريبية بأسعار تقريبية، بدون بيانات عملاء حقيقية.",
+     ip:"الكود ملك للفريق أكاديمياً، وللشركة حق الاستخدام التجاري. بيانات العملاء سرية."}},
+  {id:"dashboard",cls:"lilac",icon:"chart",name:"لوحة بيانات وتقارير",
+   blurb:"لتحويل بياناتك المبعثرة لرسوم ومؤشرات بتساعدك تقرر بسرعة.",
+   title:"لوحة بيانات وتقارير لـ[اكتب المجال]",
+   desc:"المشكلة: [البيانات موجودة بس ما في صورة واضحة عنها]\nالمستخدمون: [الإدارة ورؤساء الأقسام]\nأهم المؤشرات: [مبيعات، أداء، تنبيهات…]",
+   skills:["Python","React","PostgreSQL"],difficulty:"متوسطة",weeks:8,
+   meta:{teamSize:"2–4 أعضاء",
+     outputs:["رسوم ومؤشرات محدّثة تلقائياً","فلاتر حسب الفترة والقسم","تنبيهات عند تجاوز حدود معينة","تصدير تقارير PDF أو Excel"],
+     data:"نسخة تجريبية من البيانات بأرقام معدّلة، بدون أرقام مالية حقيقية.",
+     ip:"الكود ملك للفريق أكاديمياً، وللشركة حق الاستخدام الداخلي. أرقام الشركة سر تجاري."}}
+];
+function openTemplates(){
+  var sheet=document.getElementById("sheet");
+  sheet.className="sheet wide";
+  sheet.innerHTML=
+    '<div class="detail-top"><span class="pill open">قوالب موجزات</span>'+
+    '<button class="btn2 btn-sm close" data-action="close-modal">إغلاق ✕</button></div>'+
+    '<h2 style="margin-top:14px">ابدأ من قالب جاهز</h2>'+
+    '<p class="sub">اختار أقرب قالب لمشكلتك، وبنعبّي نموذج الموجز عنه — عدّل النصوص بين الأقواس وبعدين أرسله لمراجعة المشرف.</p>'+
+    '<div class="tplgrid">'+TEMPLATES.map(function(t){
+      return '<div class="tpl '+t.cls+'">'+bicon(ICONS[t.icon])+
+        '<h3>'+esc(t.name)+'</h3><p>'+esc(t.blurb)+'</p>'+
+        '<div class="tags">'+t.skills.map(function(s){
+          return '<span class="tag">'+esc(s)+'</span>';}).join("")+'</div>'+
+        '<span class="meta">'+t.weeks+' أسابيع · صعوبة '+esc(t.difficulty)+
+        ' · فريق '+esc(t.meta.teamSize)+'</span>'+
+        '<button class="btn" data-action="template-pick" data-tpl="'+t.id+'">استخدم هاد القالب ←</button></div>';
+    }).join("")+'</div>';
+  document.getElementById("overlay").classList.add("show");
+  sheet.scrollTop=0;
+}
+function applyTemplate(id){
+  var t=TEMPLATES.filter(function(x){return x.id===id;})[0];
+  if(!t) return;
+  closeModal();
+  state.pendingTemplate=t;
+  var form=document.getElementById("newBrief");
+  if(!form){ toast("القوالب متاحة لحساب الشركة — سجّل خروج وادخل كشركة."); return; }
+  form.elements.title.value=t.title;
+  form.elements.desc.value=t.desc;
+  form.elements.objectives.value="تحويل العملية الحالية لحل رقمي واضح بيوفّر الوقت وبيقلّل الأخطاء، بنسخة عاملة قابلة للعرض والمناقشة.";
+  form.elements.deliverables.value=t.meta.outputs.join("\n");
+  form.elements.testData.value=t.meta.data;
+  form.elements.contact.value=company(ME_COMPANY).contact||"";
+  form.elements.response.value="الرد على أسئلة الفريق خلال يومي عمل";
+  form.elements.skills.value=t.skills.join(", ");
+  form.elements.difficulty.value=t.difficulty;
+  form.elements.weeks.value=t.weeks;
+  document.getElementById("formErr").textContent="";
+  var card=document.getElementById("briefForm");
+  if(card) card.scrollIntoView({behavior:"smooth"});
+  setTimeout(function(){form.elements.title.focus();form.elements.title.select();},400);
+  toast("انعبّى النموذج من قالب «"+t.name+"» — عدّل النصوص بين الأقواس قبل الإرسال.");
+}
+function closeModal(){document.getElementById("overlay").classList.remove("show");}
+
+
+function openApply(b){
+  var t=team(ME_TEAM), active=teamActiveProject(ME_TEAM);
+  var sheet=document.getElementById("sheet");
+  sheet.className="sheet";
+  sheet.innerHTML=
+    '<div class="detail-top">'+pill(BRIEF_STATUS,b.status)+deadlineChip(b)+
+    '<button class="btn2 btn-sm close" data-action="close-modal">إغلاق ✕</button></div>'+
+    '<h2 style="margin-top:14px">طلب '+esc(t.name)+' على «'+esc(b.title)+'»</h2>'+
+    '<p class="meta">'+esc(company(b.company).name)+' · المطلوب: '+b.skills.join("، ")+
+    ' · '+b.weeks+' أسابيع</p>'+
+    (active?'<div class="note">تنبيه: فريقك عنده مشروع نشط («'+esc(active.title)+
+      '»). بتقدر تقدّم هسا، بس القبول النهائي محظور لحد ما يخلص مشروعك الحالي ويتقيّم — فريق واحد، مشروع نشط واحد.</div>':"")+
+    '<form id="applyForm" novalidate>'+
+    '<label class="f"><span>الأسلوب المقترح (40 حرفاً على الأقل)</span>'+
+    '<textarea name="approach" placeholder="كيف رح تشتغلوا؟ من وين بتبدأوا، شو المراحل، وكيف بتختبروا وبتسلّموا؟"></textarea></label>'+
+    '<label class="f"><span>مهارات الفريق لهاد المشروع (افصل بفاصلة)</span>'+
+    '<input type="text" name="skills" value="'+esc(t.skills.join(", "))+'"></label>'+
+    '<p class="small">الأسلوب المقترح والمهارات بيبينوا للمشرف أولاً، وبعد موافقته الأكاديمية للشركة.</p>'+
+    '<p class="err" id="applyErr"></p>'+
+    '<div class="btnrow"><button type="submit" class="btn">أرسل الطلب للمشرف ←</button>'+
+    '<button type="button" class="btn2" data-action="details" data-brief="'+b.id+'">رجوع للتفاصيل</button></div></form>';
+  document.getElementById("overlay").classList.add("show");
+  sheet.scrollTop=0;
+  document.getElementById("applyForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var fd=new FormData(e.target);
+    var approach=String(fd.get("approach")).trim();
+    var skills=String(fd.get("skills")).split(/[,،]/).map(function(x){return x.trim();}).filter(Boolean);
+    var err=document.getElementById("applyErr");
+    if(approach.length<40){err.textContent="الأسلوب المقترح قصير — اشرح خطتكم بـ40 حرفاً على الأقل.";return;}
+    if(!skills.length){err.textContent="أضف مهارة واحدة على الأقل من مهارات الفريق.";return;}
+    state.applications.push({id:"a"+Date.now(),brief:b.id,team:ME_TEAM,
+      status:"pending_supervisor",approach:approach,skills:skills});
+    notify("supervisor","طلب فريق جديد بانتظارك",
+      team(ME_TEAM).name+" قدّم على «"+b.title+"» مع أسلوب مقترح — راجعه أكاديمياً.");
+    closeModal();
+    toast("انرسل طلب فريق مدار مع الأسلوب المقترح. الخطوة الجاية: موافقة المشرف الأكاديمية.");
+    renderAll();
+  });
+}
+function openCertificate(b){
+  ensureFields();
+  var ev=b.evaluation||{quality:5,communication:5,commitment:5,comment:"",recommend:false,by:company(b.company).name,date:TODAY};
+  var avg=Math.round((ev.quality+ev.communication+ev.commitment)/3);
+  var sheet=document.getElementById("sheet");
+  sheet.className="sheet wide";
+  sheet.innerHTML=
+    '<div class="detail-top"><span class="pill accepted">شهادة إتمام</span>'+
+    '<button class="btn2 btn-sm close" data-action="close-modal">إغلاق ✕</button></div>'+
+    '<div class="cert" style="margin-top:16px">'+
+    '<div class="seal">G</div><h2>شهادة إتمام مشروع تخرج</h2>'+
+    '<p>تشهد منصة <b dir="ltr">GradLink</b> بأن</p>'+
+    '<h3 style="font-size:24px">'+esc(team(b.acceptedTeam).name)+' — '+esc(team(b.acceptedTeam).uni)+'</h3>'+
+    '<p>أنجز مشروع «<b>'+esc(b.title)+'</b>» لصالح <b>'+esc(company(b.company).name)+'</b>'+
+    '، وسلّمه وقيّمته الشركة بتاريخ '+fmtDate(ev.date)+'.</p>'+
+    '<p class="stars" style="font-size:22px">'+"★".repeat(avg)+"☆".repeat(5-avg)+'</p>'+
+    '<p class="meta">جودة التسليم '+ev.quality+'/5 · التواصل '+ev.communication+
+    '/5 · الالتزام بالمواعيد '+ev.commitment+'/5</p>'+
+    '<p>«'+esc(ev.comment)+'»</p>'+
+    (ev.recommend
+      ? '<p><b>خطاب توصية:</b> توصي '+esc(company(b.company).name)+
+        ' بهاد الفريق لشركات ثانية بناءً على جودة تسليمه والتزامه وتواصله خلال المشروع.</p>' : "")+
+    '<p class="meta">المشرفة الأكاديمية: د. هند الزعبي · '+esc(ev.by)+'</p></div>'+
+    '<div class="btnrow"><button class="btn2" data-action="details" data-brief="'+b.id+'">رجوع لتفاصيل المشروع ←</button>'+
+    '<button class="btn2" data-action="close-modal">إغلاق</button></div>';
+  document.getElementById("overlay").classList.add("show");
+  sheet.scrollTop=0;
+}
+function aiDraft(){
+  var form=document.getElementById("newBrief");
+  var kwEl=document.getElementById("aiKeywords");
+  var kw=kwEl.value.trim();
+  var fb=document.getElementById("aiFeedback");
+  if(kw.length<4){
+    fb.textContent="اكتب كلمات مفتاحية أولاً، مثال: حضور موظفين، رمز QR، تقارير شهرية.";
+    kwEl.focus(); return;
+  }
+  var parts=kw.split(/[,،]/).map(function(x){return x.trim();}).filter(Boolean);
+  var main=parts[0], rest=parts.slice(1);
+  var title=form.elements.title.value.trim();
+  if(title.length<10) form.elements.title.value="نظام "+main+" لشركتنا";
+  form.elements.desc.value="تواجه شركتنا اليوم صعوبة واضحة في موضوع «"+main+
+    "»، لأن العمل الحالي يدوي وبطيء ومعرّض للأخطاء، وبيستهلك وقت الموظفين وبيأخّر المتابعة."+
+    (rest.length?" ويرتبط هاد الموضوع مباشرة بـ"+rest.join(" و")+
+      "، فبنحتاج حلاً رقمياً بسيطاً يجمعها بمكان واحد وبيعطي الإدارة صورة واضحة ومحدّثة.":"")+
+    " المطلوب من الفريق بناء نسخة عاملة سهلة الاستخدام بالعربي، قابلة للتجربة على بيانات تجريبية والتسليم بنهاية الفصل.";
+  form.elements.objectives.value="تقليل الوقت والجهد اليدوي في «"+main+
+    "»، وتقليل الأخطاء، وتمكين الإدارة من المتابعة والتقارير بدون رجوع للأوراق والملفات المبعثرة.";
+  form.elements.deliverables.value=
+    "نسخة عاملة من حل «"+main+"»\n"+
+    (rest.length?rest.map(function(r){return "دعم "+r+" داخل النظام";}).join("\n")+"\n":"")+
+    "لوحة متابعة وتقارير للإدارة\nتوثيق استخدام وتسليم للشركة";
+  if(!form.elements.testData.value)
+    form.elements.testData.value="بيانات تجريبية بتشبه بياناتنا الحقيقية، بدون معلومات حساسة";
+  if(!form.elements.contact.value)
+    form.elements.contact.value=company(ME_COMPANY).contact||"";
+  if(!form.elements.response.value)
+    form.elements.response.value="الرد على أسئلة الفريق خلال يومي عمل";
+  fb.textContent="انصاغ الوصف والأهداف والمخرجات من كلماتك (محاكاة) — راجعها وعدّلها قبل الإرسال.";
+  toast("مساعد الصياغة عبّى الوصف والأهداف والمخرجات — راجعها قبل الإرسال.");
+}
+
+document.addEventListener("click",function(e){
+  if(!document.getElementById("notifPanel").hidden &&
+     !e.target.closest("#notifPanel") && !e.target.closest("#bellBtn"))
+    setNotifPanel(false);
+  var qa=e.target.closest("[data-qa]");
+  if(qa){
+    var q=qa.dataset.qa; setAssistant(false);
+    if(q==="search"){
+      var gs=document.getElementById("globalSearch");
+      gs.scrollIntoView({behavior:"smooth",block:"center"});
+      setTimeout(function(){gs.focus();gs.select();},350);
+    }else{
+      var target={browse:["student","browse"],myproject:["student","myProject"],
+        newbrief:["company","briefForm"],inbox:["company","companyInbox"],
+        review:["supervisor","reviewList"],adminlists:["admin","adminLists"]}[q];
+      if(target){
+        if(!requireRole(target[0],"هاد الإجراء")) return;
+        var el2=document.getElementById(target[1]);
+        if(el2) setTimeout(function(){el2.scrollIntoView({behavior:"smooth"});},60);
+      }
+    }
+    return;
+  }
+  var ar=e.target.closest("[data-assist-role]");
+  if(ar){ toast("تبديل الدور بيحتاج تسجيل خروج ودخول بحساب الدور الثاني."); return; }
+  var goto=e.target.closest("[data-goto]");
+  if(goto){
+    if(state.role!==goto.dataset.goto){
+      toast("هاد الإجراء لحساب "+ROLE_USER[goto.dataset.goto].roleName+
+        " — سجّل خروج وادخل بحسابه، أو تابع من لوحتك تحت.");
+    }
+    document.getElementById("dashboard").scrollIntoView({behavior:"smooth"});return;}
+  var cardEl=e.target.closest("[data-brief-card]");
+  if(cardEl && !e.target.closest("button,a,input,select,textarea,label")){
+    openDetails(brief(cardEl.dataset.briefCard)); return;
+  }
+  var el=e.target.closest("[data-action]");
+  if(!el){ if(e.target.id==="overlay") closeModal(); return; }
+  var act=el.dataset.action;
+
+  if(act==="assistant-toggle"){setAssistant(!assistantOpen);return;}
+  if(act==="assistant-close"){setAssistant(false);return;}
+  if(act==="quick-login"){signIn(el.dataset.role);return;}
+  if(act==="sign-out"){signOut();return;}
+  if(act==="notif-toggle"){
+    setNotifPanel(document.getElementById("notifPanel").hidden);return;}
+  if(act==="notif-close"){setNotifPanel(false);return;}
+  if(act==="notif-read"){
+    var nn=state.notifications.filter(function(x){return x.id===el.dataset.notif;})[0];
+    if(nn) nn.read=true;
+    renderBell(); renderNotifications(); return;}
+  if(act==="notif-read-all"){
+    myNotifs().forEach(function(n){n.read=true;});
+    renderBell(); renderNotifications(); return;}
+  if(act==="team-profile-toggle"){
+    state.editingTeamProfile=!state.editingTeamProfile; renderStudent(); animateBars();
+    var tf=document.getElementById("teamProfileForm");
+    if(tf) tf.scrollIntoView({behavior:"smooth"}); return;}
+  if(act==="company-profile-toggle"){
+    state.editingCompanyProfile=!state.editingCompanyProfile; renderCompany(); animateBars();
+    var cf=document.getElementById("companyProfileForm");
+    if(cf) cf.scrollIntoView({behavior:"smooth"}); return;}
+  if(act==="ai-draft"){aiDraft();return;}
+  if(act==="certificate"){openCertificate(brief(el.dataset.brief));return;}
+  if(act==="agreement-accept"){
+    var ab=brief(el.dataset.brief);
+    ensureFields();
+    if(state.role==="company") ab.agreement.company=true;
+    else if(state.role==="student") ab.agreement.team=true;
+    else {toast("قبول الاتفاقية للشركة والفريق بس.");return;}
+    if(ab.agreement.company&&ab.agreement.team){
+      ab.status="in_progress";
+      if(!ab.milestones.length){
+        ab.milestones=[
+          {t:"تحليل المتطلبات ومقابلة الشركة",due:"2027-01-20",state:"todo"},
+          {t:"التصميم والنماذج الأولية",due:"2027-02-10",state:"todo"},
+          {t:"تطوير النسخة الأساسية",due:"2027-03-03",state:"todo"},
+          {t:"الاختبار والتسليم النهائي",due:"2027-03-24",state:"todo"}];
+      }
+      notify("student","بدأ تنفيذ مشروعك","قبل الطرفان اتفاقية الملكية والسرية على «"+ab.title+"» وصار المشروع قيد التنفيذ.");
+      notify("company","بدأ تنفيذ مشروعك","قبل الطرفان اتفاقية الملكية والسرية على «"+ab.title+"» وصار المشروع قيد التنفيذ.");
+      notify("supervisor","بدأ تنفيذ مشروع","قبل الطرفان الاتفاقية على «"+ab.title+"» وبدأ التنفيذ بالمراحل.");
+      toast("قبل الطرفان الاتفاقية — بدأ التنفيذ وتجمّدت المتطلبات.");
+    }else{
+      notify(state.role==="company"?"student":"company",
+        "الطرف الثاني قبل الاتفاقية",
+        "قبل "+(state.role==="company"?company(ab.company).name:team(ab.acceptedTeam).name)+
+        " اتفاقية الملكية والسرية على «"+ab.title+"» — قبولك هو اللي بيبدأ التنفيذ.");
+      toast("انحفظ قبولك — التنفيذ بيبدأ بس يقبل الطرف الثاني كمان.");
+    }
+    renderAll(); return;
+  }
+  if(act==="change-approve"||act==="change-reject"){
+    var cr=state.changeRequests.filter(function(x){return x.id===el.dataset.cr;})[0];
+    var cb=brief(cr.brief);
+    cr.status=act==="change-approve"?"approved":"rejected";
+    if(cr.status==="approved"){
+      cb.milestones.push({t:"تغيير معتمد: "+cr.title,due:"2027-02-24",state:"todo"});
+      notify("company","وافق المشرف على طلب التغيير","«"+cr.title+"» صار جزءاً رسمياً من متطلبات «"+cb.title+"» وانضاف كمرحلة.");
+      notify("student","تغيير معتمد على مشروعك","وافق المشرف على «"+cr.title+"» وانضاف كمرحلة بمشروع «"+cb.title+"».");
+      toast("وافقت على التغيير وانضاف كمرحلة تنفيذ.");
+    }else{
+      notify("company","رفض المشرف طلب التغيير","«"+cr.title+"» انرفض، والمتطلبات بتضل مجمّدة كما اتُّفق عليها.");
+      notify("student","انرفض طلب تغيير على مشروعك","طلب «"+cr.title+"» انرفض من المشرف، فكمّلوا على المتطلبات الأصلية.");
+      toast("انرفض طلب التغيير — المتطلبات بتضل مجمّدة.");
+    }
+    renderAll(); return;
+  }
+  if(act==="close-modal"){closeModal();return;}
+  if(act==="details"){openDetails(brief(el.dataset.brief));return;}
+  if(act==="share"){openShare(brief(el.dataset.brief));return;}
+  if(act==="copy-link"){
+    var link=el.dataset.link;
+    var doneCopy=function(){
+      el.classList.add("copied");
+      el.querySelector("span").textContent="اننسخ ✓";
+      var fb=document.getElementById("copyFeedback");
+      if(fb) fb.textContent="اننسخ رابط الموجز — الصقه وين ما بدك.";
+      toast("اننسخ رابط الموجز.");
+      setTimeout(function(){
+        if(el.isConnected){el.classList.remove("copied");
+          el.querySelector("span").textContent="انسخ الرابط";}
+      },2600);
+    };
+    var fallbackCopy=function(){
+      var inp=document.getElementById("shareLink");
+      if(inp){inp.focus();inp.select();
+        try{ if(document.execCommand("copy")){doneCopy();return;} }catch(err){}
+      }
+      var fb2=document.getElementById("copyFeedback");
+      if(fb2) fb2.textContent="انسخ الرابط يدوياً من الحقل فوق.";
+    };
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(link).then(doneCopy,fallbackCopy);
+    }else fallbackCopy();
+    return;
+  }
+  if(act==="template-open"){
+    if(state.editingBrief){toast("أنهِ تعديل الموجز الحالي أو ألغيه قبل ما تبدأ من قالب.");return;}
+    openTemplates(); return;
+  }
+  if(act==="template-pick"){applyTemplate(el.dataset.tpl);return;}
+  if(act==="scroll-myproject"){
+    var mp=document.getElementById("myProject");
+    if(mp) mp.scrollIntoView({behavior:"smooth"}); return;}
+  if(act==="scroll-briefform"){
+    var bf=document.getElementById("briefForm");
+    if(bf) bf.scrollIntoView({behavior:"smooth"}); return;}
+  if(act==="scroll-adminlists"){
+    var al=document.getElementById("adminLists");
+    if(al) al.scrollIntoView({behavior:"smooth"}); return;}
+  if(act==="scroll-review"){
+    var r=document.getElementById("reviewList");
+    if(r) r.scrollIntoView({behavior:"smooth"}); return;}
+
+  if(act==="apply"){
+    var b=brief(el.dataset.brief);
+    if(!requireRole("student","التقديم")) return;
+    if(myApp(b.id)){toast("فريقك قدّم على هاد المشروع من قبل — ما بينفع طلب ثاني.");return;}
+    if(b.status!=="open"){toast("التقديم مغلق على هاد الموجز.");return;}
+    openApply(b);
+    return;
+  }
+  if(act==="milestone-done"){
+    var mb=brief(el.dataset.brief), m=mb.milestones[+el.dataset.i];
+    m.state="done";
+    var allDone=mb.milestones.every(function(x){return x.state==="done";});
+    if(allDone){
+      mb.status="awaiting_evaluation";
+      notify("company","التسليم جاهز لتقييمك",
+        team(mb.acceptedTeam).name+" خلّص كل مراحل «"+mb.title+"». قيّم التسليم عشان يصير المشروع مكتملاً وتتولّد الشهادة.");
+      notify("supervisor","مشروع بانتظار تقييم الشركة",
+        "خلّص "+team(mb.acceptedTeam).name+" كل مراحل «"+mb.title+"» والمشروع بانتظار تقييم الشركة.");
+      toast("اكتملت كل المراحل — المشروع صار بانتظار تقييم الشركة، مش مكتملاً بعد.");
+    }else{
+      notify("company","مرحلة منجزة بمشروعك",
+        "علّم "+team(mb.acceptedTeam).name+" مرحلة «"+m.t+"» منجزة. التقدم صار "+progressOf(mb)+"%.");
+      notify("supervisor","مرحلة منجزة بالتنفيذ",
+        team(mb.acceptedTeam).name+" أنجز مرحلة «"+m.t+"» من «"+mb.title+"». التقدم "+progressOf(mb)+"%.");
+      toast("انعلّمت المرحلة منجزة. التقدم صار "+progressOf(mb)+"%.");
+    }
+    renderAll(); return;
+  }
+  if(act==="edit-brief"){
+    state.editingBrief=el.dataset.brief; renderCompany(); animateBars();
+    var f=document.getElementById("briefForm");
+    if(f) f.scrollIntoView({behavior:"smooth"}); return;
+  }
+  if(act==="cancel-edit"){state.editingBrief=null;renderCompany();animateBars();return;}
+
+  if(act==="company-accept"||act==="company-reject"){
+    var a=appById(el.dataset.app), bb=brief(a.brief);
+    if(a.status!=="academic_approved"){
+      toast("ما بتقدر تقرر قبل موافقة المشرف الأكاديمية.");return;}
+    if(act==="company-accept"){
+      var activeElse=teamActiveProject(a.team);
+      if(activeElse&&activeElse.id!==bb.id){
+        toast("محظور: "+team(a.team).name+" عنده مشروع نشط («"+activeElse.title+
+          "») — فريق واحد، مشروع نشط واحد.");
+        return;
+      }
+      ensureFields();
+      a.status="accepted"; bb.status="agreement_pending"; bb.acceptedTeam=a.team;
+      bb.agreement={company:false,team:false};
+      var closed=0;
+      state.applications.forEach(function(x){
+        if(x.brief===bb.id && x.id!==a.id &&
+           ["academic_approved","pending_supervisor"].indexOf(x.status)>=0){
+          x.status="rejected"; closed++;}});
+      notify("student","انقبل فريقك — خطوة أخيرة قبل البدء",
+        company(bb.company).name+" قبلت فريقاً على «"+bb.title+
+        "». التنفيذ بيبدأ بعد قبول الطرفين لاتفاقية الملكية والسرية.");
+      notify("supervisor","انختار فريق لموجز",
+        company(bb.company).name+" قبلت "+team(a.team).name+" على «"+bb.title+
+        "» والمشروع بانتظار اتفاقية الملكية والسرية.");
+      toast("قبلت "+team(a.team).name+". أُغلق الموجز وانرفض "+closed+
+        " طلب آخر، والمشروع بانتظار اتفاقية الملكية والسرية قبل بدء التنفيذ.");
+    }else{
+      a.status="rejected";
+      notify("student","قرار شركة على طلب",
+        company(bb.company).name+" رفضت طلب "+team(a.team).name+" على «"+bb.title+"».");
+      toast("انرفض طلب "+team(a.team).name+". الموجز لسا مفتوح لباقي الفرق.");
+    }
+    renderAll(); return;
+  }
+
+  if(act==="brief-approve"||act==="brief-changes"||act==="brief-reject"){
+    var rb=brief(el.dataset.brief);
+    var note=document.getElementById("note-"+rb.id).value.trim();
+    var errEl=document.getElementById("err-"+rb.id);
+    if(act!=="brief-approve" && !note){
+      errEl.textContent="الملاحظة إلزامية عند طلب تعديل أو رفض — اكتب للشركة شو تصلّح.";
+      document.getElementById("note-"+rb.id).focus(); return;
+    }
+    if(act==="brief-approve"){
+      rb.status = daysLeft(rb)<0 ? "expired" : "open"; rb.reviewNote=note||null;
+      notify("company","انقبل موجزك أكاديمياً",
+        "«"+rb.title+"» "+(rb.status==="open"?"اننشر وصار مفتوحاً لطلبات الفرق.":"انقبل بس موعده منتهي فاننشر كمغلق."));
+      if(rb.status==="open") notify("student","موجز جديد مفتوح للتقديم",
+        "«"+rb.title+"» من "+company(rb.company).name+" صار مفتوحاً — آخر موعد "+fmtDate(rb.deadline)+".");
+      toast(rb.status==="open"
+        ? "اننشر الموجز وصار مفتوحاً لطلبات الفرق."
+        : "انقبل الموجز بس موعده منتهي، فاننشر كمغلق.");
+    }else if(act==="brief-changes"){
+      rb.status="changes_requested"; rb.reviewNote=note;
+      notify("company","المشرف طلب تعديلات على موجزك","«"+rb.title+"»: "+note);
+      toast("انرسل طلب التعديل للشركة مع ملاحظتك.");
+    }else{
+      rb.status="rejected"; rb.reviewNote=note;
+      notify("company","انرفض موجزك أكاديمياً","«"+rb.title+"»: "+note);
+      toast("انرفض الموجز وانرسلت ملاحظتك للشركة.");
+    }
+    renderAll(); return;
+  }
+  if(act==="app-approve"||act==="app-reject"){
+    var pa=appById(el.dataset.app);
+    pa.status = act==="app-approve" ? "academic_approved" : "rejected";
+    if(act==="app-approve"){
+      notify("company","طلب فريق جاهز لقرارك",
+        team(pa.team).name+" وافق عليه المشرف أكاديمياً على «"+brief(pa.brief).title+
+        "» مع أسلوبه المقترح — القرار صار إلك.");
+      notify("student","انقبل طلبك أكاديمياً",
+        "طلب "+team(pa.team).name+" على «"+brief(pa.brief).title+"» مرّ للمشرف وبانتظار قرار الشركة.");
+    }else{
+      notify("student","انرفض طلبك أكاديمياً",
+        "طلب "+team(pa.team).name+" على «"+brief(pa.brief).title+"» ما مرّ من مراجعة المشرف.");
+    }
+    toast(act==="app-approve"
+      ? "وافقت أكاديمياً على "+team(pa.team).name+" — القرار صار عند الشركة."
+      : "انرفض طلب "+team(pa.team).name+" أكاديمياً.");
+    renderAll(); return;
+  }
+
+  if(act==="company-verify"||act==="company-unverify"){
+    var co=company(el.dataset.co);
+    co.verified = act==="company-verify";
+    notify("company",co.verified?"اتوّثقت شركتك":"انسحب توثيق شركتك",
+      co.verified?co.name+" صارت موثقة وبتقدر ترسل موجزات للمراجعة."
+        :co.name+" صارت غير موثقة — إرسال الموجزات للمراجعة محظور لحد إعادة التوثيق.");
+    toast(co.verified ? "اتوّثقت "+co.name+"." : "انسحب توثيق "+co.name+" — الشركة ما عادت تقدر ترسل موجزات.");
+    renderAll(); return;
+  }
+  if(act==="user-suspend"||act==="user-activate"){
+    var u=state.users.filter(function(x){return x.id===el.dataset.user;})[0];
+    u.active = act==="user-activate";
+    toast(u.active ? "اتفّعل حساب "+u.name+"." : "اتوقّف حساب "+u.name+" — ما بيقدر يسجّل دخول.");
+    renderAll(); return;
+  }
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){closeModal();setAssistant(false);setNotifPanel(false);}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){
+    e.preventDefault();
+    var gs=document.getElementById("globalSearch");
+    gs.focus(); gs.select();
+  }
+});
+var globalSearch=document.getElementById("globalSearch");
+globalSearch.addEventListener("input",function(){
+  state.filters.q=globalSearch.value.trim();
+  renderStudent(); animateBars();
+});
+globalSearch.addEventListener("keydown",function(e){
+  if(e.key==="Enter"){
+    if(state.role!=="student"){
+      toast("نتائج البحث بتظهر بلوحة الطالب — سجّل خروج وادخل كطالب لتشوفها.");
+      return;
+    }
+    var br=document.getElementById("browse");
+    if(br) br.scrollIntoView({behavior:"smooth"});
+  }
+});
+
+/* ================= role switching + init ================= */
+function setRole(role){
+  state.role=role;
+  document.querySelectorAll("#roleSeg button").forEach(function(b){
+    var mine=b.dataset.role===role;
+    b.classList.toggle("on",mine);
+    b.disabled=!mine;
+    b.title=mine?"لوحتك الحالية":"مقفل — سجّل خروج وادخل بحساب هاد الدور";
+    var base={student:"طالب",company:"شركة",supervisor:"مشرف",admin:"أدمن"}[b.dataset.role];
+    b.innerHTML=base+(mine?"":' <span class="lock" aria-hidden="true">🔒</span>');
+  });
+  ["student","company","supervisor","admin"].forEach(function(r){
+    document.getElementById("panel-"+r).hidden = r!==role;});
+  renderUser(); animateBars();
+  if(assistantOpen) renderAssistant();
+}
+document.querySelectorAll("#roleSeg button").forEach(function(b){
+  b.addEventListener("click",function(){
+    if(b.dataset.role!==state.role)
+      toast("هاد الدور مقفل — سجّل خروج وادخل بحسابه.");
+  });
+});
+function renderAll(){
+  ensureFields();
+  renderStats(); renderStudent(); renderCompany();
+  renderSupervisor(); renderAdmin(); renderUser(); animateBars();
+  if(assistantOpen) renderAssistant();
+}
+renderAll();
+renderLogin();
+</script>
+</body>
+</html>
